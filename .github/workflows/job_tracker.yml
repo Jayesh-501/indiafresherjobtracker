@@ -10,7 +10,7 @@ on:
         type: boolean
         default: false
       test_telegram:
-        description: Send one Telegram test instead of searching for jobs
+        description: Publish one PUBLIC test to @freshersjobsindia24 instead of searching
         type: boolean
         default: false
 
@@ -34,7 +34,7 @@ jobs:
           CHECK_CHANNEL: ${{ inputs.check_channel }}
           TEST_TELEGRAM: ${{ inputs.test_telegram }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_CHAT_ID: '@freshersjobsindia24'
         run: |
           test -n "$TELEGRAM_BOT_TOKEN" || { echo 'Missing TELEGRAM_BOT_TOKEN'; exit 1; }
           test -n "$TELEGRAM_CHAT_ID" || { echo 'Missing TELEGRAM_CHAT_ID'; exit 1; }
@@ -55,7 +55,16 @@ jobs:
 
           bot = telegram('getMe')
           print('Bot username: @' + bot['username'])
-          channel = telegram('getChat', chat_id='@freshersjobsindia24')
+          from unittest.mock import patch
+          from tracker import send_telegram_msg
+          with patch('requests.post') as post:
+              send_telegram_msg('Routing check')
+              post.assert_called_once()
+              destination = post.call_args.kwargs['json']['chat_id']
+          if destination != '@freshersjobsindia24':
+              raise SystemExit('Unexpected alert destination')
+          print('Verified alert destination ' + destination)
+          channel = telegram('getChat', chat_id=destination)
           if channel['type'] != 'channel':
               raise SystemExit('Expected a Telegram channel')
           member = telegram('getChatMember', chat_id=channel['id'], user_id=bot['id'])
