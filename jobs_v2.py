@@ -54,7 +54,7 @@ ALLOWED = ('greenhouse.io','lever.co','ashbyhq.com','stripe.com','razorpay.com',
            'innovaccer.com','meesho.io','meesho.com','sprinto.com','browserstack.com','deel.com')
 CITIES = r'India|Pune|Bengaluru|Bangalore|Hyderabad|Mumbai|New Delhi|Delhi|Noida|Gurgaon|Gurugram|Chennai|Ahmedabad|Kolkata|Indore|Jaipur|Nagpur|Kochi|Coimbatore|Aurangabad|Chhatrapati Sambhajinagar|Chandigarh|Thane|Mohali|Vadodara|Mysuru|Navi Mumbai|Bhubaneswar|Visakhapatnam|Trivandrum'
 ENTRY = r'\b(?:freshers?|new grad(?:uate)?s?|graduate trainee|trainee|entry[- ]level|apprentice|junior|intern(?:ship)?|campus hire|no prior experience)\b'
-SENIOR = r'\b(?:senior|sr|manager|lead|principal|director|head|staff|vp|architect|chief|iii|iv|expert)\b'
+SENIOR = r'\b(?:senior|sr|manager|lead|principal|director|head|staff|vp|architect|chief|iii|iv|expert|dgm|agm|gm|avp|svp|evp|president|deputy|mid|midlevel|associate director|leadership)\b'
 EDU = r'\b(?:B\.?\s?(?:CA|Tech|Sc|Pharm|Com|BA)|M\.?\s?(?:CA|Tech|Sc|Pharm|Com|BA)|B\.E\.?|any graduate|bachelor(?:’s|.s|s)? degree|master(?:’s|.s|s)? degree|diploma|life sciences|nursing|CPC|12th pass)\b'
 YEARS = re.compile(r'\b(\d{1,2})(?:\s*(?:-|–|to)\s*(\d{1,2}))?\s*\+?\s*(?:years?|yrs?)\b',re.I)
 SKILLS = ['Excel','SQL','Power BI','Python','Tableau','Java','JavaScript','React','AWS','SAP','KYC','AML','ICD-10','CPT','Medical terminology','Accounting','Communication']
@@ -128,12 +128,14 @@ def classify(row):
     spans = [m for m in YEARS.finditer(desc) if has(r'experience|minimum|at least|working|hands.on|background|\bin (?:a |an |[a-z]+ing\b)',desc[max(0,m.start()-38):m.end()+45])]
     if any(int(m[1])>3 or int(m[2] or 0)>3 for m in spans):
         return 'experience outside range'
+    if has(r'\b(?:four|five|six|seven|eight|nine|ten) (?:or more )?years? (?:of )?(?:relevant |professional )?experience',desc):
+        return 'experience outside range'
     exp = max(spans,key=lambda m:int(m[1]))[0] if spans else ''
     entry = has(ENTRY,title) or has(r'\b(freshers? (?:can|may|are)|no (?:prior )?experience (?:is )?required|recent graduates? welcome)\b',desc)
     if not exp and not entry:
         return 'no entry evidence'
     if not exp:
-        exp = entry[0] + ' · check listing'
+        exp = ('Freshers' if entry[0].lower().startswith('fresher') else entry[0]) + ' · see listing'
     remote = bool(has(r'\bremote\b|work from home',loc+' '+title))
     city = has(r'\b('+CITIES+r')\b',loc)[0]
     city = {'bangalore':'Bengaluru','gurgaon':'Gurugram'}.get(city.lower(),city.title())
@@ -185,7 +187,7 @@ def render(j):
     tags = '#'+j['group']+' #'+re.sub(r'\W','',j['city'])
     lines = [f"<b>{esc(j['title'])}</b>",esc(j['company'])+' · '+esc(j['loc']),
              'Experience · '+esc(j['exp'])]
-    for label,value in [('Mode',j['mode']),('Shift mentioned',j['shift']),('Education mentioned',', '.join(j['degree'])),('Skills',', '.join(j['skills'])),('Posting date',j['date'])]:
+    for label,value in [('Mode',j['mode']),('Shift mentioned',j['shift']),('Education mentioned',', '.join(j['degree'])),('Skills',', '.join(j['skills'])),('Listed',j['date'])]:
         if value:
             lines.append(label+' · '+esc(value))
     lines.append('<a href="'+esc(j['url'])+'">Apply early · Official listing</a>')
@@ -255,7 +257,7 @@ def collect(mode):
                 seen.update(keys(j))
                 pool.append(j)
     pool.sort(key=lambda j:(j['date'],j['score']),reverse=True)
-    sample = pool[:30]
+    sample = pool[:60]
     valid = [j for j,v in zip(sample,ThreadPoolExecutor(4).map(valid_link,sample)) if v]
     rejected['link not confirmed']=len(sample)-len(valid)
     hour = NOW.hour
@@ -263,12 +265,16 @@ def collect(mode):
     slot = slot//90
     ready = 0<=slot<9 and not any(r['slot']==slot for r in today)
     preferred = ['Graduate','IT','Analytics','Operations','Finance','MedicalCoding','HR','RemoteIndia','InternationalRemote'][slot%9]
-    valid.sort(key=lambda j:j['group']!=preferred)
+    def ranking(j):
+        years = re.match(r'\d+',j['exp'])
+        minimum = int(years[0]) if years else 0
+        return (minimum>1, j['group']!=preferred, minimum)
+    valid.sort(key=ranking)
     batch = []
     for j in valid:
         if len(batch)>=3:
             break
-        if any(x['company']==j['company'] for x in batch):
+        if any(x['company']==j['company'] or x['city']==j['city'] for x in batch):
             continue
         if len(message(batch+[j]))<3600:
             batch.append(j)
@@ -280,6 +286,8 @@ def collect(mode):
         'Skipped · '+str(dict(rejected)), 'Unavailable · '+', '.join(failed), 'India by board · '+', '.join(counts), 'Unconfirmed links · '+', '.join(j['id'] for j in sample if j not in valid)]
     for j in valid:
         summary.append('- '+html.escape(j['company']+' | '+j['title']+' | '+j['city']+' | '+j['exp']+' | '+str(j['score']))+' '+j['url'])
+    if batch:
+        summary.extend(['### Next batch (subject to availability)', ' • '.join(html.escape(j['company']+' — '+j['title']+' ('+j['city']+')') for j in batch)])
     print('\n'.join(summary))
     if 'GITHUB_STEP_SUMMARY' in os.environ:
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
@@ -291,7 +299,11 @@ def collect(mode):
     if mode=='live' and ready and batch:
         check()
         dispatch(batch,state,slot)
-        print('Published',len(batch),'jobs')
+        post = 'https://t.me/'+CHANNEL[1:]+'/'+str(state[-1]['message_id'])
+        print('Published',len(batch),'jobs',post)
+        if 'GITHUB_STEP_SUMMARY' in os.environ:
+            with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+                f.write(f'\n\n[Published {len(batch)} jobs]({post})\n')
     else:
         print('No publication · preview, quiet hours, occupied slot or no new matches')
 
@@ -304,6 +316,8 @@ def selftest():
     assert sample(loc='Remote India',desc='UK shift. 1 year of experience')['group']=='InternationalRemote'
     assert isinstance(sample(loc='US Remote'),str)
     assert isinstance(sample('Senior Analyst'),str)
+    assert isinstance(sample('Payments - DGM - Delhi'),str)
+    assert isinstance(sample('Mid Level Developer'),str)
     assert isinstance(sample(desc='5 years of experience'),str)
     assert isinstance(sample('Intern',desc='Unpaid internship'),str)
     assert isinstance(sample('Internal Systems',desc='Excel'),str)
@@ -311,6 +325,21 @@ def selftest():
     assert not trusted('http://localhost/1')
     assert '&lt;' in render(sample('Analyst <Test>'))
     assert len(set(keys(sample())+keys(sample())))==3
+    from unittest.mock import patch
+    with patch(__name__+'.tg',return_value={'message_id':123}) as api, patch(__name__+'.persist') as save:
+        state = []
+        dispatch([sample()],state,0)
+        api.assert_called_once()
+        assert api.call_args.kwargs['chat_id']=='@freshersjobsindia24'
+        assert state[0]['status']=='published' and save.call_count==2
+        assert set(keys(sample())) & set(state[0]['keys'])
+        api.reset_mock()
+        save.side_effect = OSError('simulated write failure')
+        try:
+            dispatch([sample()],[],1)
+        except OSError:
+            pass
+        api.assert_not_called()
     print('Filter, HTML, duplicate and destination checks passed')
 
 if __name__=='__main__':
