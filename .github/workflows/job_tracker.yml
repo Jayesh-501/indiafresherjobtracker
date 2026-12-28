@@ -1,13 +1,13 @@
 name: Job Tracker
 on:
   schedule:
-    - cron: '0 9 * * *'
+    - cron: '13,43 * * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: Check jobs or channel access without posting
+        description: Preview, check permissions or publish a live channel batch
         type: choice
-        options: [preview, check]
+        options: [preview, check, live]
         default: preview
 
 concurrency:
@@ -16,15 +16,16 @@ concurrency:
 
 jobs:
   run-tracker:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 9
     permissions:
-      contents: read
+      contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
       - name: Install and test
@@ -34,11 +35,11 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
       - name: Preview listings
-        if: github.event_name == 'schedule' || inputs.mode == 'preview'
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'preview'
         run: python jobs_v2.py preview
       - name: Verify channel and run scheduled delivery
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'schedule' || inputs.mode == 'check' || inputs.mode == 'live'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          MODE: check
+          MODE: ${{ github.event_name == 'schedule' && 'live' || inputs.mode }}
         run: python jobs_v2.py "$MODE"
