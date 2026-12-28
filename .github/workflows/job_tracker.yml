@@ -1,99 +1,44 @@
 name: Job Tracker
-
 on:
   schedule:
-    - cron: '0 9 * * *' # Daily at 2:30 PM IST
+    - cron: '0 9 * * *'
   workflow_dispatch:
     inputs:
-      check_channel:
-        description: Check channel posting permissions without sending anything
-        type: boolean
-        default: false
-      test_telegram:
-        description: Publish one PUBLIC test to @freshersjobsindia24 instead of searching
-        type: boolean
-        default: false
+      mode:
+        description: Check jobs or channel access without posting
+        type: choice
+        options: [preview, check]
+        default: preview
+
+concurrency:
+  group: fresher-channel
+  cancel-in-progress: false
 
 jobs:
   run-tracker:
     runs-on: ubuntu-latest
+    timeout-minutes: 9
+    permissions:
+      contents: read
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: Install dependencies
-        run: python -m pip install -r requirements.txt
-
-      - name: Run tracker.py
-        env:
-          CHECK_CHANNEL: ${{ inputs.check_channel }}
-          TEST_TELEGRAM: ${{ inputs.test_telegram }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: '@freshersjobsindia24'
+      - name: Install and test
         run: |
-          test -n "$TELEGRAM_BOT_TOKEN" || { echo 'Missing TELEGRAM_BOT_TOKEN'; exit 1; }
-          test -n "$TELEGRAM_CHAT_ID" || { echo 'Missing TELEGRAM_CHAT_ID'; exit 1; }
-          if [ "$CHECK_CHANNEL" = "true" ]; then
-            python - <<'PY'
-          import os
-          import requests
-
-          def telegram(method, **payload):
-              url = 'https://api.telegram.org/bot' + os.environ['TELEGRAM_BOT_TOKEN']
-              try:
-                  reply = requests.post(url + '/' + method, json=payload, timeout=15).json()
-              except (requests.RequestException, ValueError):
-                  raise SystemExit('Telegram connection failed') from None
-              if not reply.get('ok'):
-                  raise SystemExit(method + ': ' + reply.get('description', 'failed'))
-              return reply['result']
-
-          bot = telegram('getMe')
-          print('Bot username: @' + bot['username'])
-          from unittest.mock import patch
-          from tracker import send_telegram_msg
-          with patch('requests.post') as post:
-              send_telegram_msg('Routing check')
-              post.assert_called_once()
-              destination = post.call_args.kwargs['json']['chat_id']
-          if destination != '@freshersjobsindia24':
-              raise SystemExit('Unexpected alert destination')
-          print('Verified alert destination ' + destination)
-          channel = telegram('getChat', chat_id=destination)
-          if channel['type'] != 'channel':
-              raise SystemExit('Expected a Telegram channel')
-          member = telegram('getChatMember', chat_id=channel['id'], user_id=bot['id'])
-          print('Channel role: ' + member['status'])
-          if not member.get('can_post_messages'):
-              raise SystemExit('Post Messages permission missing')
-          print('Channel posting permission confirmed')
-          PY
-          elif [ "$TEST_TELEGRAM" = "true" ]; then
-            python - <<'PY'
-          import requests
-          from tracker import send_telegram_msg
-
-          message = (
-              "<b>Job Tracker | Test notification</b>\n"
-              "This is a delivery test. No application is needed.\n"
-              "Source: Greenhouse (Stripe)\n"
-              "<a href='https://stripe.com/jobs'>View Stripe jobs</a>"
-          )
-          try:
-              send_telegram_msg(message)
-          except requests.HTTPError as exc:
-              code = exc.response.status_code
-              detail = exc.response.json().get('description', 'Request failed')
-              raise SystemExit(f'Telegram HTTP {code}: {detail}') from None
-          except requests.RequestException:
-              raise SystemExit('Telegram network error') from None
-          print('Telegram accepted the test message.')
-          PY
-          else
-            python tracker.py
-          fi
+          python -m pip install -r requirements.txt
+          python jobs_v2.py test
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Preview listings
+        if: github.event_name == 'schedule' || inputs.mode == 'preview'
+        run: python jobs_v2.py preview
+      - name: Verify channel and run scheduled delivery
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          MODE: check
+        run: python jobs_v2.py "$MODE"
