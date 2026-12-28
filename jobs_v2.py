@@ -20,9 +20,28 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 NOW = dt.datetime.now(IST)
 DAY = NOW.date().isoformat()
 SOURCES = {
-    'gh': 'stripe:Stripe razorpay:Razorpay phonepe:PhonePe groww:Groww postman:Postman cloudflare:Cloudflare twilio:Twilio databricks:Databricks okta:Okta rubrik:Rubrik glance:Glance inmobi:InMobi chargebee:Chargebee myntra:Myntra navi:Navi springhealth:Spring_Health innovaccer:Innovaccer'.split(),
-    'lever': 'meesho:Meesho fampay:Fam slice:Slice myntra:Myntra plaid:Plaid welocalize:Welocalize athenahealth:athenahealth acuitymd:AcuityMD'.split(),
-    'ash': 'deel:Deel notion:Notion retool:Retool groww:Groww browserstack:BrowserStack sprinto:Sprinto whatnot:Whatnot'.split()
+    'gh': '''
+        stripe:Stripe groww:Groww cloudflare:Cloudflare twilio:Twilio 
+        databricks:Databricks okta:Okta rubrik:Rubrik glance:Glance 
+        inmobi:InMobi rzr:Razorpay gleanwork:Glean celonis:Celonis 
+        knowbe4:KnowBe4 instawork:Instawork machinify-india:Machinify capco:Capco 
+        smartsheet:Smartsheet coherehealth:Cohere_Health acurussolutions:Acurus_Solutions altevarcm:Alteva_RCM 
+        truveta:Truveta redwoodsoftware:Redwood_Software alphagrepsecurities:AlphaGrep mitsogoinc:Mitsogo 
+        accordionindia:Accordion flexport:Flexport energyexemplarllc:Energy_Exemplar yipitdatajobs:YipitData 
+        commvault:Commvault spauldingridge:Spaulding_Ridge worldquant:WorldQuant globalhealthcareexchangeinc:GHX 
+        ethoslife:Ethos taketwo:Take-Two razorpaysoftwareprivatelimited:Razorpay
+    '''.split(),
+    'lever': '''
+        meesho:Meesho fampay:Fam paytm:Paytm pditechnologies:PDI_Technologies 
+        dozee:Dozee termgrid:Termgrid weloglobal:Welo_Data thinkahead:AHEAD 
+        drivetrain:Drivetrain brillio-2:Brillio lingarogroup:Lingaro ion:ION 
+        paytmpayments:Paytm_Payments
+    '''.split(),
+    'ash': '''
+        notion:Notion saturnlabs:Saturn_Labs verint:Verint aiprise:AiPrise 
+        certifyos:CertifyOS bolna:Bolna sentilink:SentiLink rezolv:Rezolv 
+        ontic:Ontic Abound:Abound
+    '''.split(),
 }
 ENDPOINT = {
     'gh': 'https://boards-api.greenhouse.io/v1/boards/{}/jobs?content=true',
@@ -102,11 +121,11 @@ def classify(row):
         return 'outside India'
     if not trusted(url) or not title or not desc or len(title)>125:
         return 'missing details or unsupported URL'
-    if has(SENIOR,title) or has(r'\bunpaid\b|registration fee required|pay a deposit|must (?:be based|reside) in (?:the )?(?:US|UK|United States)\b',desc):
+    if has(r'\b(?:4|5|6|7|8|9|10)\+?\s*(?:yrs?|years?)\b', title) or has(SENIOR,title) or has(r'\bunpaid\b|registration fee required|pay a deposit|must (?:be based|reside) in (?:the )?(?:US|UK|United States)\b',desc):
         return 'seniority or exclusions'
     if has(r'\bintern(?:ship)?\b',title) and not has(r'\b(paid internship|stipend|internship is paid)\b',desc):
         return 'internship pay unclear'
-    spans = [m for m in YEARS.finditer(desc) if has(r'experience|minimum|at least|working|hands.on|background|in (?:a |an )?',desc[max(0,m.start()-38):m.end()+45])]
+    spans = [m for m in YEARS.finditer(desc) if has(r'experience|minimum|at least|working|hands.on|background|\bin (?:a |an |[a-z]+ing\b)',desc[max(0,m.start()-38):m.end()+45])]
     if any(int(m[1])>3 or int(m[2] or 0)>3 for m in spans):
         return 'experience outside range'
     exp = max(spans,key=lambda m:int(m[1]))[0] if spans else ''
@@ -139,7 +158,9 @@ def classify(row):
             date = posted.date().isoformat()
         except (ValueError,TypeError,OverflowError):
             pass
-    score = 25+20+10+10+(15 if date and age<=14 else 0)+(10 if degree else 0)+(5 if mode else 0)
+    # Require a confirmed role page plus independent eligibility evidence.
+    score = 65 + (15 if date and age<=14 else 0) + (10 if degree else 0) + (5 if mode else 0)
+    score = min(100, score + (10 if skills else 0) + (5 if exp and spans else 0))
     if score<80:
         return 'review needed'
     return dict(id=ident,company=company,title=title,city=city,loc=loc[:85],url=url,exp=exp,
@@ -218,11 +239,12 @@ def collect(mode):
     legacy = json.loads(Path('seen_jobs.json').read_text() or '[]') if Path('seen_jobs.json').exists() else []
     today = [r for r in state if r['day']==DAY]
     pool, rejected, failed = [], collections.Counter(), []
+    counts = []
     for board,rows,n,error in results:
         if error:
             failed.append(board+' '+error)
         else:
-            print(board,n,'open,',len(rows),'India')
+            counts.append(board+'='+str(len(rows)))
         for row in rows:
             j = classify(row)
             if isinstance(j,str):
@@ -255,7 +277,7 @@ def collect(mode):
         f'{sum(x[2] for x in results)} jobs scanned · {sum(len(x[1]) for x in results)} India location hits',
         f'{len(pool)} eligible before link checks · {len(valid)} links verified in first {len(sample)}',
         f'{sum(r["count"] for r in today if r["status"]=="published")} published today before this run',
-        'Skipped · '+str(dict(rejected)), 'Unavailable · '+', '.join(failed)]
+        'Skipped · '+str(dict(rejected)), 'Unavailable · '+', '.join(failed), 'India by board · '+', '.join(counts), 'Unconfirmed links · '+', '.join(j['id'] for j in sample if j not in valid)]
     for j in valid:
         summary.append('- '+html.escape(j['company']+' | '+j['title']+' | '+j['city']+' | '+j['exp']+' | '+str(j['score']))+' '+j['url'])
     print('\n'.join(summary))
