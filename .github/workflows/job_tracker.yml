@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '0 9 * * *' # Daily at 2:30 PM IST
   workflow_dispatch:
+    inputs:
+      test_telegram:
+        description: Send one Telegram test instead of searching for jobs
+        type: boolean
+        default: false
 
 jobs:
   run-tracker:
@@ -22,9 +27,33 @@ jobs:
 
       - name: Run tracker.py
         env:
+          TEST_TELEGRAM: ${{ inputs.test_telegram }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           test -n "$TELEGRAM_BOT_TOKEN" || { echo 'Missing TELEGRAM_BOT_TOKEN'; exit 1; }
           test -n "$TELEGRAM_CHAT_ID" || { echo 'Missing TELEGRAM_CHAT_ID'; exit 1; }
-          python tracker.py
+          if [ "$TEST_TELEGRAM" = "true" ]; then
+            python - <<'PY'
+          import requests
+          from tracker import send_telegram_msg
+
+          message = (
+              "<b>Job Tracker | Test notification</b>\n"
+              "This is a delivery test. No application is needed.\n"
+              "Source: Greenhouse (Stripe)\n"
+              "<a href='https://stripe.com/jobs'>View Stripe jobs</a>"
+          )
+          try:
+              send_telegram_msg(message)
+          except requests.HTTPError as exc:
+              code = exc.response.status_code
+              detail = exc.response.json().get('description', 'Request failed')
+              raise SystemExit(f'Telegram HTTP {code}: {detail}') from None
+          except requests.RequestException:
+              raise SystemExit('Telegram network error') from None
+          print('Telegram accepted the test message.')
+          PY
+          else
+            python tracker.py
+          fi
