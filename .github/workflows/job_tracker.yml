@@ -2,13 +2,12 @@ name: Job Tracker
 
 on:
   schedule:
-    - cron: '0 9 * * *' # Runs daily at 9:00 AM UTC (2:30 PM IST)
-  workflow_dispatch: # Allows manual runs from the Actions tab
+    - cron: '0 9 * * *' # Daily at 2:30 PM IST
+  workflow_dispatch:
 
 jobs:
   run-tracker:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -19,8 +18,13 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: |
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+        run: python -m pip install -r requirements.txt
 
       - name: Run tracker.py
-        run: python tracker.py
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          test -n "$TELEGRAM_BOT_TOKEN" || { echo 'Missing TELEGRAM_BOT_TOKEN'; exit 1; }
+          test -n "$TELEGRAM_CHAT_ID" || { echo 'Missing TELEGRAM_CHAT_ID'; exit 1; }
+          python tracker.py
