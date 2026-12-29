@@ -19,308 +19,18 @@ BOT = 'freshers_job_daily_bot'
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 NOW = dt.datetime.now(IST)
 DAY = NOW.date().isoformat()
-SOURCES = {
-    'gh': '''
-        accordionindia:Accordion
-        acurussolutions:Acurus_Solutions
-        adyen:Adyen
-        affirm:Affirm
-        airbnb:Airbnb
-        airtable:Airtable
-        algolia:Algolia
-        alphagrepsecurities:AlphaGrep
-        altevarcm:Alteva_RCM
-        anthropic:Anthropic
-        appian:Appian_Corporation
-        asana:Asana
-        avride:Avride
-        axon:Axon
-        blend:Blend
-        bloomreach:Bloomreach
-        branch:Branch
-        braze:Braze
-        brex:Brex
-        calendly:Calendly
-        canonical:Canonical
-        capco:Capco
-        careem:Careem
-        carta:Carta
-        celonis:Celonis
-        checkr:Checkr
-        chime:Chime
-        cloudflare:Cloudflare
-        cockroachlabs:Cockroach_Labs
-        coherehealth:Cohere_Health
-        coinbase:Coinbase
-        collectivehealth:Collective_Health
-        commercetools:commercetools
-        commvault:Commvault
-        contentful:Contentful
-        customerio:Customer.io
-        databricks:Databricks
-        datadog:Datadog
-        deliveroo:Deliveroo
-        discord:Discord
-        dropbox:Dropbox
-        dunnhumby:dunnhumby
-        duolingo:Duolingo
-        elastic:Elastic
-        energyexemplarllc:Energy_Exemplar
-        ethoslife:Ethos
-        figma:Figma
-        fivetran:Fivetran
-        flex:Flex
-        flexport:Flexport
-        flowtraders:Flow_Traders
-        freshprints:Fresh_Prints
-        gemini:Gemini
-        gitlab:GitLab
-        glance:Glance
-        gleanwork:Glean
-        globalhealthcareexchangeinc:GHX
-        gofundme:GoFundMe
-        grafanalabs:Grafana_Labs
-        groupon:Groupon
-        groww:Groww
-        gusto:Gusto_Inc.
-        hackerrank:HackerRank
-        highradius:HighRadius
-        imc:IMC
-        inmobi:InMobi
-        instawork:Instawork
-        jumio:Jumio
-        justworks:Justworks
-        knowbe4:KnowBe4
-        launchdarkly:LaunchDarkly
-        lyft:Lyft
-        machinify-india:Machinify
-        mattermost:Mattermost
-        mitsogoinc:Mitsogo
-        mixpanel:Mixpanel
-        mongodb:MongoDB
-        mozilla:Mozilla
-        natera:Natera
-        netlify:Netlify
-        newrelic:New_Relic
-        nice:NICE
-        nutrafol:Nutrafol
-        okta:Okta
-        okx:OKX
-        oliver:OLIVER
-        omadahealth:Omada_Health
-        onetrust:OneTrust
-        opentable:OpenTable
-        optiver:Optiver
-        pagerduty:PagerDuty
-        pinterest:Pinterest
-        point72:Point72
-        purestorage:Pure_Storage
-        questrade:Questrade
-        razorpaysoftwareprivatelimited:Razorpay
-        reddit:Reddit
-        redwoodsoftware:Redwood_Software
-        relativity:Relativity_Space
-        remotecom:Remote
-        robinhood:Robinhood
-        rubrik:Rubrik
-        rzr:RZR_Global
-        scaleai:Scale_AI
-        smartbear:SmartBear
-        smartsheet:Smartsheet
-        sofi:SoFi
-        spacex:SpaceX
-        spauldingridge:Spaulding_Ridge
-        stackadapt:StackAdapt
-        starburst:Starburst
-        stockx:StockX
-        stripe:Stripe
-        sumologic:Sumo_Logic
-        taketwo:Take-Two
-        tanium:Tanium
-        thetradedesk:The_Trade_Desk
-        towerresearchcapital:Tower_Research_Capital
-        tripadvisor:Tripadvisor
-        truecaller:Truecaller
-        truveta:Truveta
-        turing:Turing
-        twilio:Twilio
-        udacity:Udacity
-        upwork:Upwork
-        workato:Workato
-        worldquant:WorldQuant
-        yext:Yext
-        yipitdatajobs:YipitData
-        yugabyte:Yugabyte
-        zenoti:Zenoti
-        ziprecruiter:ZipRecruiter
-        zocdoc:Zocdoc
-        zoominfo:ZoomInfo
-        zscaler:Zscaler
-    '''.split(),
-    'lever': '''
-        appen:Appen
-        binance:Binance
-        brillio-2:Brillio
-        coupa:Coupa
-        cred:CRED
-        crypto:Crypto.com
-        dnb:Dun_&_Bradstreet
-        dozee:Dozee
-        dreamgames:Dream_Games
-        drivetrain:Drivetrain
-        fampay:Fam
-        farfetch:Farfetch
-        greenlight:Greenlight_Financial_Technology
-        highspot:Highspot
-        incorta:Incorta
-        ion:ION
-        lingarogroup:Lingaro
-        matchgroup:Match_Group
-        meesho:Meesho
-        mindtickle:Mindtickle
-        netomi:Netomi
-        nielsen:Nielsen
-        nium:Nium
-        outreach:Outreach
-        palantir:Palantir_Technologies
-        paytm:Paytm
-        paytmpayments:Paytm_Payments_Services
-        pditechnologies:PDI_Technologies
-        quantummetric:Quantum_Metric
-        rackspace:Rackspace
-        termgrid:Termgrid
-        thinkahead:AHEAD
-        toptal:Toptal
-        veeva:Veeva
-        walkme:WalkMe
-        weloglobal:Welo_Data
-        zeta:Zeta
-    '''.split(),
-    'ash': '''
-        Abound:Abound
-        aiprise:AiPrise
-        airbyte:Airbyte
-        airwallex:Airwallex
-        ashby:Ashby
-        betterup:BetterUp
-        bolna:Bolna
-        certifyos:CertifyOS
-        clerk:Clerk
-        cohere:Cohere
-        composio:Composio
-        docker:Docker
-        drata:Drata
-        duna:Duna
-        e2b:E2B
-        elevenlabs:ElevenLabs
-        exa:Exa
-        firecrawl:Firecrawl
-        formance:Formance
-        gamma:Gamma
-        gitbook:GitBook
-        hedra:Hedra
-        hex:Hex
-        jellyfish:Jellyfish
-        kalshi:Kalshi
-        krea:Krea
-        langchain:LangChain
-        lemlist:lemlist
-        linear:Linear
-        livekit:LiveKit
-        lovable:Lovable
-        magic:Magic
-        mercor:Mercor
-        mercury:Mercury
-        modal:Modal
-        notion:Notion
-        ontic:Ontic
-        opal:Opal_Security
-        openai:OpenAI
-        openrouter:OpenRouter
-        perplexity:Perplexity
-        plain:Plain
-        polar:Polar
-        posthog:PostHog
-        primer:Primer
-        quora:Quora
-        railway:Railway
-        ramp:Ramp
-        render:Render
-        replit:Replit
-        resend:Resend
-        revenuecat:RevenueCat
-        rezolv:Rezolv
-        sanity:Sanity
-        sarvam:Sarvam_AI
-        saturnlabs:Saturn_Labs
-        semgrep:Semgrep
-        sentilink:SentiLink
-        sentry:Sentry
-        supabase:Supabase
-        synthesia:Synthesia
-        temporal:Temporal_Technologies
-        uniswap:Uniswap_Labs
-        unstructured:Unstructured_Technologies_Inc.
-        vanta:Vanta
-        vector:Vector
-        vercel:Vercel
-        verint:Verint
-        warp:Warp
-        webflow:Webflow
-        workos:WorkOS
-        zapier:Zapier
-    '''.split(),
-    'sr': '''
-        AECOM2:AECOM
-        AECOM:AECOM
-        AFRY:AFRY
-        AbbVie:AbbVie
-        AccorHotel:Accor
-        AristaNetworks:Arista_Networks
-        Assystem:ASSYSTEM
-        AveryDennison:Avery_Dennison
-        BoschGroup:Bosch
-        Capgemini:Capgemini
-        Continental:Continental
-        EgisGroup:Egis_Group
-        Endava:Endava
-        Entain:Entain
-        Eurofins:Eurofins
-        Expeditors:Expeditors
-        Experian:Experian
-        FIS:FIS
-        Freshworks:Freshworks
-        Grab:Grab
-        HitachiSolutions:Hitachi_Solutions
-        IKEA:IKEA
-        Intuitive:Intuitive
-        LouisDreyfusCompany:Louis_Dreyfus_Company
-        NatixisInIndia:Natixis
-        NielsenIQ:NIQ
-        PaloAltoNetworks:Palo_Alto_Networks
-        PublicisGroupe:Publicis_Groupe
-        Ramboll:Ramboll
-        RedBull:Red_Bull
-        RenesasElectronics:Renesas_Electronics
-        SGS:SGS
-        ServiceNow:ServiceNow
-        SopraSteria:Sopra_Steria
-        SpringerNature:SpringerNature
-        Sutherland:Sutherland
-        Swiggy:SWIGGY
-        SyngentaGroup:Syngenta
-        TechnicolorGroup:Technicolor_Group
-        TurnerTownsend:Turner_and_Townsend
-        Ubisoft:Ubisoft
-        Unacademy:Unacademy
-        Veolia:Veolia
-        Version1:Version_1
-        Visa:Visa
-        WNSGlobalServices:WNS
-        WesternDigital:Western_Digital
-        Wise:Wise
-    '''.split(),
-}
+# The checked-in registry is also the human-readable company list on GitHub.
+import csv
+SOURCES = {}
+PORTALS = {}
+with Path('companies.csv').open(encoding='utf-8-sig',newline='') as registry:
+    for record in csv.DictReader(registry):
+        kind, slug, company = record['Type'], record['Board'], record['Company']
+        if kind not in ('gh','lever','ash','sr','portal') or not re.fullmatch(r'[A-Za-z0-9_-]+',slug):
+            raise ValueError('Invalid board identifier')
+        if kind=='portal':
+            PORTALS[company] = record['Listings URL']
+        SOURCES.setdefault(kind,[]).append(slug+':'+company.replace(' ','_'))
 ENDPOINT = {
     'gh': 'https://boards-api.greenhouse.io/v1/boards/{}/jobs?content=true',
     'lever': 'https://api.lever.co/v0/postings/{}?mode=json',
@@ -362,12 +72,6 @@ def trusted(url):
     except ValueError:
         return False
 
-PORTALS = {
-    'Deloitte':'https://southasiacareers.deloitte.com/go/Deloitte-India/718244/',
-    'EY':'https://careers.ey.com/search/?q=analyst&locationsearch=India',
-    'Capgemini':'https://careers.capgemini.com/search/?q=analyst&locationsearch=India',
-}
-SOURCES['portal'] = [name+':'+name for name in PORTALS]
 ALLOWED += ('jobs.smartrecruiters.com', 'careers.smartrecruiters.com', 'canonical.com',
             'gitlab.com','grafana.com','mongodb.com','remote.com','elastic.co','coinbase.com',
             'datadoghq.com','airbnb.com','careers.infosys.com') + tuple(urlsplit(u).hostname for u in PORTALS.values())
@@ -584,12 +288,17 @@ def classify(row):
     return dict(domain=domain,id=ident,company=company,title=title,city=city,loc=loc[:85],url=url,exp=exp,
                 group=group,mode=mode,shift=shift[0] if shift else '',degree=degree,skills=skills,score=score,date=date)
 
+def foreign_restriction(text):
+    return bool(has(r'(?:authori[sz]ed to work|eligible to work|right to work|work authori[sz]ation|legally work|must (?:reside|live|be located|be based)) (?:in |for )?(?:the )?(?:U\.?S\.?(?:A\.?)?\b|United States|UK\b|United Kingdom|Canada|European Union|EU\b|Australia|Germany|France|Singapore)|(?:US|UK|Canada|Europe|EU|EMEA|LATAM|USA)[ -]only\b',text))
+
 def valid_link(j):
     try:
         with requests.get(j['url'],timeout=(4,10),allow_redirects=False,stream=True) as r:
             if r.status_code!=200 or 'html' not in r.headers.get('Content-Type',''):
                 return False
             text = plain(r.content[:1500000].decode('utf-8','replace')).lower()
+            if j['city']=='Worldwide' and foreign_restriction(text):
+                return False
             return j['title'].lower() in text and not has(r'this (?:job|position) is no longer (?:open|available)|this job has expired',text)
     except requests.RequestException:
         return False
@@ -787,6 +496,8 @@ def collect(mode):
 def selftest():
     def sample(title='Analyst',loc='Pune',desc='BCA with 0-2 years of experience with SQL'):
         return classify(('test/1','Sample',title,loc,'https://jobs.lever.co/demo/1',desc,DAY+'T00:00:00+05:30'))
+    assert foreign_restriction('Are you authorized to work in the United States?')
+    assert not foreign_restriction('India-based applicants welcome. US shift.')
     assert isinstance(sample(),dict)
     assert sample(loc='Bangalore')['city']=='Bengaluru'
     assert sample('Medical Coder')['group']=='MedicalCoding'
