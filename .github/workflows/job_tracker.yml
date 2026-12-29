@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Preview, check permissions or publish a live channel batch
+        description: Preview, check permissions or publish all verified channel batches
         type: choice
         options: [preview, check, live]
         default: preview
@@ -18,7 +18,7 @@ jobs:
   run-tracker:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 9
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
