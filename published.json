@@ -16,5 +16,22 @@
   ],
   "count": 3,
   "message_id": 3
+ },
+ {
+  "day": "2026-12-29",
+  "slot": 2,
+  "status": "reserved",
+  "keys": [
+   "gh/razorpaysoftwareprivatelimited/4759115005",
+   "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759115005",
+   "razorpayanalystfinancialoperationsbengaluru",
+   "gh/globalhealthcareexchangeinc/4753993005",
+   "https://job-boards.greenhouse.io/globalhealthcareexchangeinc/jobs/4753993005",
+   "ghxmanagedservicesanalystihyderabad",
+   "lever/pditechnologies/1aa80516-a831-4f19-a231-78f4a47afb17",
+   "https://jobs.lever.co/pditechnologies/1aa80516-a831-4f19-a231-78f4a47afb17",
+   "pditechnologiescustomersupportanalystnightshiftchennai"
+  ],
+  "count": 3
  }
 ]
