@@ -307,16 +307,49 @@ def keys(j):
     norm = lambda s: re.sub('[^a-z0-9]','',s.lower())
     return [j['id'],j['url'].split('#')[0],norm(j['company']+' '+j['title']+' '+j['city'])]
 
+def role_key(j):
+    # Keep technical distinctions such as C++ and C# intact.
+    title = re.sub(r'[\s–—-]+',' ',j['title'].casefold()).strip()
+    return (' '.join(j['company'].casefold().split()),title)
+
+def place(j):
+    return {'gurgaon':'Gurugram','bangalore':'Bengaluru'}.get(j['loc'].lower(),j['loc'])
+
+def details(j):
+    return {'💼 Experience':re.sub(r'(?<=\d)\s*-\s*(?=\d)','–',j['exp']),
+            '🎓 Education mentioned':', '.join(j['degree']),
+            '🛠 Skills':', '.join(j['skills']), '🩺 Background':j['domain'],
+            '🏠 Mode':j['mode'], '🕒 Shift mentioned':j['shift'], '📅 Listed':j['date']}
+
+def fields(info):
+    return [label+' · '+html.escape(value) for label,value in info.items() if value]
+
+def apply_link(j):
+    return '<a href="'+html.escape(j['url'])+'">Apply now ↗</a>'
+
+def heading(j):
+    title = re.sub(r'\s*[-–—]\s+', ' – ', j['title'])
+    return '🏢 <b>'+html.escape(j['company'])+'</b> · <b>'+html.escape(title)+'</b>'
+
 def render(j):
-    esc = html.escape
-    tags = '#'+j['group']+' #'+re.sub(r'\W','',j['city'])
-    lines = [f"<b>{esc(j['title'])}</b>",esc(j['company'])+' · '+esc(j['loc']),
-             'Experience · '+esc(j['exp'])]
-    for label,value in [('Background',j['domain']),('Mode',j['mode']),('Shift mentioned',j['shift']),('Education mentioned',', '.join(j['degree'])),('Skills',', '.join(j['skills'])),('Listed',j['date'])]:
-        if value:
-            lines.append(label+' · '+esc(value))
-    lines.append('<a href="'+esc(j['url'])+'">Apply early · Official listing</a>')
-    return '\n'.join(lines+[tags])
+    return '\n'.join([heading(j),'📍 '+html.escape(place(j)),*fields(details(j)),
+                      apply_link(j)+'  #'+j['group']+' #'+re.sub(r'\W','',j['city'])])
+
+def multi(batch):
+    return len(batch)>1 and all(role_key(j)==role_key(batch[0]) for j in batch)
+
+def location_post(batch):
+    info = [details(j) for j in batch]
+    common = {k:v for k,v in info[0].items() if all(d[k]==v for d in info)}
+    lines = [heading(batch[0]),'',*fields(common),'','📍 <b>Choose your location</b>']
+    for j,d in zip(batch,info):
+        lines.append('• <b>'+html.escape(place(j))+'</b> · '+apply_link(j))
+        lines.extend(fields({k:v for k,v in d.items() if k not in common}))
+    return '\n'.join(lines)
+
+def buttons(batch):
+    grouped = multi(batch)
+    return [[{'text':'🔗 Apply · '+(place(j) if grouped else j['company']), 'url':j['url']}] for j in batch]
 
 def tg(method, **payload):
     try:
@@ -349,19 +382,39 @@ def dispatch(batch, state, slot):
     persist(state)
     result = tg('sendMessage',chat_id=CHANNEL,text=message(batch),parse_mode='HTML',
                 link_preview_options={'is_disabled':True},
-                reply_markup={'inline_keyboard':[[{'text':'Apply · '+j['company'],'url':j['url']}] for j in batch]})
+                reply_markup={'inline_keyboard':buttons(batch)})
     record.update(status='published',message_id=result['message_id'])
     persist(state)
 
 def message(batch):
-    return '\n\n'.join(render(j) for j in batch)+'\n\nCheck eligibility before applying. Never pay a recruitment fee.\n'+CHANNEL
+    body = location_post(batch) if multi(batch) else '\n\n'.join(render(j) for j in batch)
+    return body+'\n\n🛡 Check eligibility on the official listing. Never pay a recruitment fee.\n'+CHANNEL
+
+def fits(batch):
+    return len(message(batch).encode('utf-16-le'))<=7800
 
 def plan_batches(valid, today, now):
-    # Posting hours stay in IST. Neither earlier messages nor the daily total cap new matches.
     if not dt.time(8) <= now.time() < dt.time(21,30):
         return []
-    todo = list(valid)
-    batches = []
+    roles = collections.defaultdict(list)
+    for j in valid:
+        roles[role_key(j)].append(j)
+    batches, singles = [], []
+    for group in roles.values():
+        if len(group)==1:
+            singles.extend(group)
+            continue
+        # One dedicated post per role, splitting only when the Telegram size limit requires it.
+        part = []
+        for j in group:
+            if part and not fits(part+[j]):
+                batches.append(part)
+                part = []
+            if not fits(part+[j]):
+                raise ValueError('Listing exceeds Telegram message size')
+            part.append(j)
+        batches.append(part)
+    todo = singles
     while todo:
         batch = []
         for diversity in (2,1,0):
@@ -465,6 +518,11 @@ def collect(mode):
         summary.append('- '+html.escape(j['company']+' | '+j['title']+' | '+j['city']+' | '+j['exp']+' | '+str(j['score']))+' '+j['url'])
     if batch:
         summary.extend(['### Scheduled batch' if batches else '### Example selection only (no delivery due)', ' • '.join(html.escape(j['company']+' — '+j['title']+' ('+j['city']+')') for j in batch)])
+    if mode=='preview':
+        examples = [b for b in preview if multi(b)]
+        summary.append('Grouped location posts · '+str(len(examples)))
+        for b in examples:
+            summary.append('### '+html.escape(b[0]['company'])+' · '+str(len(b))+' listings'+chr(10)+chr(10)+message(b).replace(chr(10),'<br>'))
     print('\n'.join(summary))
     if 'GITHUB_STEP_SUMMARY' in os.environ:
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
@@ -518,6 +576,19 @@ def selftest():
     assert sum(map(len,plan_batches(test_jobs,[dict(slot=8,count=50)],at)))==40
     same = [dict(sample(),id=str(i)) for i in range(107)]
     assert [j['id'] for b in plan_batches(same,[],at) for j in b]==[str(i) for i in range(107)]
+    cities = [dict(sample('Associate- Customer Success'),company='Example',loc=city,city=city,
+                   id=str(i),url='https://jobs.lever.co/demo/'+str(i))
+              for i,city in enumerate(('Pune','Delhi','Kannur, Kerala'))]
+    cities[1].update(title='Associate – Customer Success',exp='2 years',degree=['MCA'])
+    planned = plan_batches([cities[0],sample(),*cities[1:]],[],at)
+    assert len(planned)==2 and planned[0]==cities
+    post = message(planned[0])
+    assert post.count('Customer Success')==1 and post.count('Example')==1
+    assert all(post.count(x['url'])==1 and place(x) in post for x in cities)
+    assert post.index('Delhi')<post.index('MCA')<post.index('Kannur')
+    assert [b[0]['url'] for b in buttons(cities)]==[x['url'] for x in cities]
+    assert all(fits(b) for b in plan_batches(same,[],at))
+    assert role_key(sample('C++ Developer'))!=role_key(sample('C# Developer'))
     assert isinstance(sample('Senior Analyst'),str)
     assert isinstance(sample('Team Leader'),str)
     assert isinstance(sample('Payments - DGM - Delhi'),str)
@@ -562,7 +633,7 @@ def selftest():
         except OSError:
             pass
         api.assert_not_called()
-    print('107-job scan, batch, queue, eligibility, duplicate and destination tests passed')
+    print('Location grouping, 107-job scan, batch, queue, eligibility, duplicate and destination tests passed')
 
 if __name__=='__main__':
     selftest()
