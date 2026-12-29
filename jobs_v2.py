@@ -215,7 +215,7 @@ def portal_rows(label):
             continue
         text = plain(re.sub(r'<(script|style)\b.*?</\1>',' ',doc,flags=re.S|re.I))
         loc = re.search(r'Location\s*:\s*(.{1,85}?)(?:\s+(?:Company|Designation|Requisition|Job ID|Job description)\s*:|,\s*IN\b)',text,re.I)
-        city = 'Worldwide' if 'Worldwide' in loc else has(r'\b('+CITIES+r')\b',loc[1] if loc else title)
+        city = has(r'\b('+CITIES+r')\b',loc[1] if loc else title)
         if not city:
             continue
         date = re.search(r'"datePosted"\s*:\s*"([^"]+)"',doc)
@@ -311,7 +311,7 @@ def classify(row):
     if not exp:
         exp = ('Freshers' if entry[0].lower().startswith('fresher') else entry[0]) + ' · see listing'
     remote = bool(has(r'\bremote\b|work from home',loc+' '+title))
-    city = has(r'\b('+CITIES+r')\b',loc)[0]
+    city = 'Worldwide' if loc=='Remote · Worldwide' else has(r'\b('+CITIES+r')\b',loc)[0]
     city = {'bangalore':'Bengaluru','gurgaon':'Gurugram'}.get(city.lower(),city.title())
     mode = 'Remote' if remote else ('Hybrid' if has('hybrid',loc+' '+title) else '')
     shift = has(r'\b(?:US|UK|Australian|USA|United States|United Kingdom)[ -](?:shift|hours|business hours|time zone)s?\b',desc+' '+title)
