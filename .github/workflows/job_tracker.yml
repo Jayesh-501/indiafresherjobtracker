@@ -7,7 +7,7 @@ on:
       mode:
         description: Preview, check permissions or publish all verified channel batches
         type: choice
-        options: [preview, check, live, single]
+        options: [preview, check, live]
         default: preview
 
 concurrency:
@@ -37,27 +37,6 @@ jobs:
       - name: Preview listings
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'preview'
         run: python jobs_v2.py preview
-      - name: Send one approved batch and record its Telegram link
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'single' && github.run_attempt == '1'
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        run: |
-          python - <<'PY'
-          import jobs_v2 as j
-          selected = ["gh/freshprints/6303028004","lever/dozee/782174ea-c2cc-46ac-8bfd-dd062af69bd2","lever/paytm/21b116ee-3e3b-4abe-a104-31f2a456ca4d","sr/LouisDreyfusCompany/744000169195054","sr/NielsenIQ/744000164986547"]
-          jobs = j.json.loads(j.PENDING.read_text())
-          state = j.json.loads(j.Path('published.json').read_text())
-          seen = {key for r in state for key in r['keys']}
-          batch = [x for x in jobs if x['id'] in selected and not set(j.keys(x)) & seen and j.trusted(x['url']) and j.valid_link(x)]
-          assert 1 <= len(batch) <= 5 and len(j.message(batch)) < 3800
-          j.check()
-          j.dispatch(batch,state,-1)
-          link = 'https://t.me/'+j.CHANNEL[1:]+'/'+str(state[-1]['message_id'])
-          with open(j.os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-              print('Published',len(batch),'jobs in one message',link,file=f)
-              for x in batch: print('-',x['company'],x['title'],file=f)
-          j.save_pending([x for x in jobs if x not in batch])
-          PY
       - name: Verify channel and run scheduled delivery
         if: github.event_name == 'schedule' || inputs.mode == 'check' || inputs.mode == 'live'
         env:
