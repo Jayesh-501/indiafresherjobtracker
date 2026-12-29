@@ -396,26 +396,6 @@
  },
  {
   "domain": "",
-  "id": "gh/freshprints/6303028004",
-  "company": "Fresh Prints",
-  "title": "Recruitment Specialist",
-  "city": "Hyderabad",
-  "loc": "Hyderabad, India (Remote)",
-  "url": "https://job-boards.greenhouse.io/freshprints/jobs/6303028004",
-  "exp": "1+ years",
-  "group": "RemoteIndia",
-  "mode": "Remote",
-  "shift": "",
-  "degree": [],
-  "skills": [
-   "Communication"
-  ],
-  "score": 100,
-  "date": "2026-12-21",
-  "queued": "2026-12-29"
- },
- {
-  "domain": "",
   "id": "gh/freshprints/6303030004",
   "company": "Fresh Prints",
   "title": "Sales Recruiter",
@@ -931,26 +911,6 @@
   "queued": "2026-12-29"
  },
  {
-  "domain": "",
-  "id": "lever/dozee/782174ea-c2cc-46ac-8bfd-dd062af69bd2",
-  "company": "Dozee",
-  "title": "Associate- Customer Success",
-  "city": "Mumbai",
-  "loc": "Mumbai",
-  "url": "https://jobs.lever.co/dozee/782174ea-c2cc-46ac-8bfd-dd062af69bd2",
-  "exp": "0–2 years",
-  "group": "Operations",
-  "mode": "",
-  "shift": "",
-  "degree": [
-   "Master's degree"
-  ],
-  "skills": [],
-  "score": 80,
-  "date": "2026-11-26",
-  "queued": "2026-12-29"
- },
- {
   "domain": "Field operations or field sales in healthcare or hospitals",
   "id": "lever/dozee/f13c2794-e08e-481c-96b4-a517df768428",
   "company": "Dozee",
@@ -1015,30 +975,6 @@
   ],
   "score": 95,
   "date": "2026-12-17",
-  "queued": "2026-12-29"
- },
- {
-  "domain": "",
-  "id": "lever/paytm/21b116ee-3e3b-4abe-a104-31f2a456ca4d",
-  "company": "Paytm",
-  "title": "Service Operation - Associate",
-  "city": "Noida",
-  "loc": "Noida, Uttar Pradesh",
-  "url": "https://jobs.lever.co/paytm/21b116ee-3e3b-4abe-a104-31f2a456ca4d",
-  "exp": "Freshers · see listing",
-  "group": "Operations",
-  "mode": "",
-  "shift": "",
-  "degree": [
-   "B.Tech",
-   "BCA",
-   "MCA"
-  ],
-  "skills": [
-   "SQL"
-  ],
-  "score": 85,
-  "date": "2026-12-04",
   "queued": "2026-12-29"
  },
  {
@@ -1533,52 +1469,6 @@
   "skills": [],
   "score": 85,
   "date": "2026-12-28",
-  "queued": "2026-12-29"
- },
- {
-  "domain": "",
-  "id": "sr/LouisDreyfusCompany/744000169195054",
-  "company": "Louis Dreyfus Company",
-  "title": "Junior GIS Analyst",
-  "city": "Bengaluru",
-  "loc": "Bengaluru, India",
-  "url": "https://jobs.smartrecruiters.com/LouisDreyfusCompany/744000169195054-junior-gis-analyst",
-  "exp": "0-2 years",
-  "group": "Analytics",
-  "mode": "",
-  "shift": "",
-  "degree": [
-   "master’s degree"
-  ],
-  "skills": [
-   "Python",
-   "Communication"
-  ],
-  "score": 100,
-  "date": "2026-12-29",
-  "queued": "2026-12-29"
- },
- {
-  "domain": "",
-  "id": "sr/NielsenIQ/744000164986547",
-  "company": "NielsenIQ",
-  "title": "Technical Support Specialist",
-  "city": "Pune",
-  "loc": "Pune, India",
-  "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000164986547-technical-support-specialist",
-  "exp": "0-1 year",
-  "group": "IT",
-  "mode": "",
-  "shift": "",
-  "degree": [
-   "Bachelor's degree"
-  ],
-  "skills": [
-   "Excel",
-   "Communication"
-  ],
-  "score": 90,
-  "date": "2026-12-03",
   "queued": "2026-12-29"
  },
  {
