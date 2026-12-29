@@ -21,26 +21,304 @@ NOW = dt.datetime.now(IST)
 DAY = NOW.date().isoformat()
 SOURCES = {
     'gh': '''
-        stripe:Stripe groww:Groww cloudflare:Cloudflare twilio:Twilio
-        databricks:Databricks okta:Okta rubrik:Rubrik glance:Glance
-        inmobi:InMobi rzr:RZR_Global gleanwork:Glean celonis:Celonis
-        knowbe4:KnowBe4 instawork:Instawork machinify-india:Machinify capco:Capco
-        smartsheet:Smartsheet coherehealth:Cohere_Health acurussolutions:Acurus_Solutions altevarcm:Alteva_RCM
-        truveta:Truveta redwoodsoftware:Redwood_Software alphagrepsecurities:AlphaGrep mitsogoinc:Mitsogo
-        accordionindia:Accordion flexport:Flexport energyexemplarllc:Energy_Exemplar yipitdatajobs:YipitData
-        commvault:Commvault spauldingridge:Spaulding_Ridge worldquant:WorldQuant globalhealthcareexchangeinc:GHX
-        ethoslife:Ethos taketwo:Take-Two razorpaysoftwareprivatelimited:Razorpay
+        accordionindia:Accordion
+        acurussolutions:Acurus_Solutions
+        adyen:Adyen
+        affirm:Affirm
+        airbnb:Airbnb
+        airtable:Airtable
+        algolia:Algolia
+        alphagrepsecurities:AlphaGrep
+        altevarcm:Alteva_RCM
+        anthropic:Anthropic
+        appian:Appian_Corporation
+        asana:Asana
+        avride:Avride
+        axon:Axon
+        blend:Blend
+        bloomreach:Bloomreach
+        branch:Branch
+        braze:Braze
+        brex:Brex
+        calendly:Calendly
+        canonical:Canonical
+        capco:Capco
+        careem:Careem
+        carta:Carta
+        celonis:Celonis
+        checkr:Checkr
+        chime:Chime
+        cloudflare:Cloudflare
+        cockroachlabs:Cockroach_Labs
+        coherehealth:Cohere_Health
+        coinbase:Coinbase
+        collectivehealth:Collective_Health
+        commercetools:commercetools
+        commvault:Commvault
+        contentful:Contentful
+        customerio:Customer.io
+        databricks:Databricks
+        datadog:Datadog
+        deliveroo:Deliveroo
+        discord:Discord
+        dropbox:Dropbox
+        dunnhumby:dunnhumby
+        duolingo:Duolingo
+        elastic:Elastic
+        energyexemplarllc:Energy_Exemplar
+        ethoslife:Ethos
+        figma:Figma
+        fivetran:Fivetran
+        flex:Flex
+        flexport:Flexport
+        flowtraders:Flow_Traders
+        freshprints:Fresh_Prints
+        gemini:Gemini
+        gitlab:GitLab
+        glance:Glance
+        gleanwork:Glean
+        globalhealthcareexchangeinc:GHX
+        gofundme:GoFundMe
+        grafanalabs:Grafana_Labs
+        groupon:Groupon
+        groww:Groww
+        gusto:Gusto_Inc.
+        hackerrank:HackerRank
+        highradius:HighRadius
+        imc:IMC
+        inmobi:InMobi
+        instawork:Instawork
+        jumio:Jumio
+        justworks:Justworks
+        knowbe4:KnowBe4
+        launchdarkly:LaunchDarkly
+        lyft:Lyft
+        machinify-india:Machinify
+        mattermost:Mattermost
+        mitsogoinc:Mitsogo
+        mixpanel:Mixpanel
+        mongodb:MongoDB
+        mozilla:Mozilla
+        natera:Natera
+        netlify:Netlify
+        newrelic:New_Relic
+        nice:NICE
+        nutrafol:Nutrafol
+        okta:Okta
+        okx:OKX
+        oliver:OLIVER
+        omadahealth:Omada_Health
+        onetrust:OneTrust
+        opentable:OpenTable
+        optiver:Optiver
+        pagerduty:PagerDuty
+        pinterest:Pinterest
+        point72:Point72
+        purestorage:Pure_Storage
+        questrade:Questrade
+        razorpaysoftwareprivatelimited:Razorpay
+        reddit:Reddit
+        redwoodsoftware:Redwood_Software
+        relativity:Relativity_Space
+        remotecom:Remote
+        robinhood:Robinhood
+        rubrik:Rubrik
+        rzr:RZR_Global
+        scaleai:Scale_AI
+        smartbear:SmartBear
+        smartsheet:Smartsheet
+        sofi:SoFi
+        spacex:SpaceX
+        spauldingridge:Spaulding_Ridge
+        stackadapt:StackAdapt
+        starburst:Starburst
+        stockx:StockX
+        stripe:Stripe
+        sumologic:Sumo_Logic
+        taketwo:Take-Two
+        tanium:Tanium
+        thetradedesk:The_Trade_Desk
+        towerresearchcapital:Tower_Research_Capital
+        tripadvisor:Tripadvisor
+        truecaller:Truecaller
+        truveta:Truveta
+        turing:Turing
+        twilio:Twilio
+        udacity:Udacity
+        upwork:Upwork
+        workato:Workato
+        worldquant:WorldQuant
+        yext:Yext
+        yipitdatajobs:YipitData
+        yugabyte:Yugabyte
+        zenoti:Zenoti
+        ziprecruiter:ZipRecruiter
+        zocdoc:Zocdoc
+        zoominfo:ZoomInfo
+        zscaler:Zscaler
     '''.split(),
     'lever': '''
-        meesho:Meesho fampay:Fam paytm:Paytm pditechnologies:PDI_Technologies
-        dozee:Dozee termgrid:Termgrid weloglobal:Welo_Data thinkahead:AHEAD
-        drivetrain:Drivetrain brillio-2:Brillio lingarogroup:Lingaro ion:ION
+        appen:Appen
+        binance:Binance
+        brillio-2:Brillio
+        coupa:Coupa
+        cred:CRED
+        crypto:Crypto.com
+        dnb:Dun_&_Bradstreet
+        dozee:Dozee
+        dreamgames:Dream_Games
+        drivetrain:Drivetrain
+        fampay:Fam
+        farfetch:Farfetch
+        greenlight:Greenlight_Financial_Technology
+        highspot:Highspot
+        incorta:Incorta
+        ion:ION
+        lingarogroup:Lingaro
+        matchgroup:Match_Group
+        meesho:Meesho
+        mindtickle:Mindtickle
+        netomi:Netomi
+        nielsen:Nielsen
+        nium:Nium
+        outreach:Outreach
+        palantir:Palantir_Technologies
+        paytm:Paytm
         paytmpayments:Paytm_Payments_Services
+        pditechnologies:PDI_Technologies
+        quantummetric:Quantum_Metric
+        rackspace:Rackspace
+        termgrid:Termgrid
+        thinkahead:AHEAD
+        toptal:Toptal
+        veeva:Veeva
+        walkme:WalkMe
+        weloglobal:Welo_Data
+        zeta:Zeta
     '''.split(),
     'ash': '''
-        notion:Notion saturnlabs:Saturn_Labs verint:Verint aiprise:AiPrise
-        certifyos:CertifyOS bolna:Bolna sentilink:SentiLink rezolv:Rezolv
-        ontic:Ontic Abound:Abound
+        Abound:Abound
+        aiprise:AiPrise
+        airbyte:Airbyte
+        airwallex:Airwallex
+        ashby:Ashby
+        betterup:BetterUp
+        bolna:Bolna
+        certifyos:CertifyOS
+        clerk:Clerk
+        cohere:Cohere
+        composio:Composio
+        docker:Docker
+        drata:Drata
+        duna:Duna
+        e2b:E2B
+        elevenlabs:ElevenLabs
+        exa:Exa
+        firecrawl:Firecrawl
+        formance:Formance
+        gamma:Gamma
+        gitbook:GitBook
+        hedra:Hedra
+        hex:Hex
+        jellyfish:Jellyfish
+        kalshi:Kalshi
+        krea:Krea
+        langchain:LangChain
+        lemlist:lemlist
+        linear:Linear
+        livekit:LiveKit
+        lovable:Lovable
+        magic:Magic
+        mercor:Mercor
+        mercury:Mercury
+        modal:Modal
+        notion:Notion
+        ontic:Ontic
+        opal:Opal_Security
+        openai:OpenAI
+        openrouter:OpenRouter
+        perplexity:Perplexity
+        plain:Plain
+        polar:Polar
+        posthog:PostHog
+        primer:Primer
+        quora:Quora
+        railway:Railway
+        ramp:Ramp
+        render:Render
+        replit:Replit
+        resend:Resend
+        revenuecat:RevenueCat
+        rezolv:Rezolv
+        sanity:Sanity
+        sarvam:Sarvam_AI
+        saturnlabs:Saturn_Labs
+        semgrep:Semgrep
+        sentilink:SentiLink
+        sentry:Sentry
+        supabase:Supabase
+        synthesia:Synthesia
+        temporal:Temporal_Technologies
+        uniswap:Uniswap_Labs
+        unstructured:Unstructured_Technologies_Inc.
+        vanta:Vanta
+        vector:Vector
+        vercel:Vercel
+        verint:Verint
+        warp:Warp
+        webflow:Webflow
+        workos:WorkOS
+        zapier:Zapier
+    '''.split(),
+    'sr': '''
+        AECOM2:AECOM
+        AECOM:AECOM
+        AFRY:AFRY
+        AbbVie:AbbVie
+        AccorHotel:Accor
+        AristaNetworks:Arista_Networks
+        Assystem:ASSYSTEM
+        AveryDennison:Avery_Dennison
+        BoschGroup:Bosch
+        Capgemini:Capgemini
+        Continental:Continental
+        EgisGroup:Egis_Group
+        Endava:Endava
+        Entain:Entain
+        Eurofins:Eurofins
+        Expeditors:Expeditors
+        Experian:Experian
+        FIS:FIS
+        Freshworks:Freshworks
+        Grab:Grab
+        HitachiSolutions:Hitachi_Solutions
+        IKEA:IKEA
+        Intuitive:Intuitive
+        LouisDreyfusCompany:Louis_Dreyfus_Company
+        NatixisInIndia:Natixis
+        NielsenIQ:NIQ
+        PaloAltoNetworks:Palo_Alto_Networks
+        PublicisGroupe:Publicis_Groupe
+        Ramboll:Ramboll
+        RedBull:Red_Bull
+        RenesasElectronics:Renesas_Electronics
+        SGS:SGS
+        ServiceNow:ServiceNow
+        SopraSteria:Sopra_Steria
+        SpringerNature:SpringerNature
+        Sutherland:Sutherland
+        Swiggy:SWIGGY
+        SyngentaGroup:Syngenta
+        TechnicolorGroup:Technicolor_Group
+        TurnerTownsend:Turner_and_Townsend
+        Ubisoft:Ubisoft
+        Unacademy:Unacademy
+        Veolia:Veolia
+        Version1:Version_1
+        Visa:Visa
+        WNSGlobalServices:WNS
+        WesternDigital:Western_Digital
+        Wise:Wise
     '''.split(),
 }
 ENDPOINT = {
@@ -84,56 +362,6 @@ def trusted(url):
     except ValueError:
         return False
 
-# Each entry is an employer board identifier, not a keyword search.
-SOURCES['gh'] += '''
-    canonical:Canonical gitlab:GitLab elastic:Elastic remotecom:Remote
-    coinbase:Coinbase mongodb:MongoDB grafanalabs:Grafana_Labs
-     mixpanel:Mixpanel asana:Asana figma:Figma duolingo:Duolingo
-    airbnb:Airbnb reddit:Reddit pinterest:Pinterest dropbox:Dropbox zscaler:Zscaler
-     datadog:Datadog newrelic:New_Relic fivetran:Fivetran
-     cockroachlabs:Cockroach_Labs
-     yugabyte:Yugabyte
-     purestorage:Pure_Storage  zoominfo:ZoomInfo
-    adyen:Adyen affirm:Affirm brex:Brex sofi:SoFi chime:Chime
-      towerresearchcapital:Tower_Research_Capital
-    imc:IMC optiver:Optiver flowtraders:Flow_Traders
-      oliver:OLIVER
-    highradius:HighRadius
-
-    hackerrank:HackerRank   discord:Discord
-     tripadvisor:Tripadvisor deliveroo:Deliveroo lyft:Lyft
-     workato:Workato
-    collectivehealth:Collective_Health
-'''.split()
-SOURCES['lever'] += '''
-    binance:Binance   rackspace:Rackspace
-      walkme:WalkMe
-    coupa:Coupa  highspot:Highspot
-     nielsen:Nielsen nium:Nium
-
-     appen:Appen
-    veeva:Veeva
-'''.split()
-SOURCES['ash'] += '''
-     zapier:Zapier linear:Linear replit:Replit supabase:Supabase
-    vercel:Vercel openai:OpenAI elevenlabs:ElevenLabs cohere:Cohere
-    perplexity:Perplexity  ramp:Ramp mercury:Mercury
-    posthog:PostHog sentry:Sentry ashby:Ashby docker:Docker
-    gitbook:GitBook  langchain:LangChain
-    composio:Composio  sarvam:Sarvam_AI
-    mercor:Mercor quora:Quora revenuecat:RevenueCat
-'''.split()
-SOURCES['sr'] = '''
-    BoschGroup:Bosch Visa:Visa WesternDigital:Western_Digital
-    ServiceNow:ServiceNow Eurofins:Eurofins SGS:SGS NielsenIQ:NIQ
-    Experian:Experian WNSGlobalServices:WNS Sutherland:Sutherland
-    PublicisGroupe:Publicis_Groupe Capgemini:Capgemini SopraSteria:Sopra_Steria
-    NatixisInIndia:Natixis FIS:FIS SyngentaGroup:Syngenta
-    AccorHotel:Accor Ubisoft:Ubisoft PaloAltoNetworks:Palo_Alto_Networks
-    TechnicolorGroup:Technicolor_Group IKEA:IKEA Ramboll:Ramboll
-    TurnerTownsend:Turner_and_Townsend AECOM:AECOM Continental:Continental
-    HitachiSolutions:Hitachi_Solutions Freshworks:Freshworks
-'''.split()
 PORTALS = {
     'Deloitte':'https://southasiacareers.deloitte.com/go/Deloitte-India/718244/',
     'EY':'https://careers.ey.com/search/?q=analyst&locationsearch=India',
@@ -260,8 +488,10 @@ def read_board(item):
     try:
         if kind in ('sr','portal'):
             rows,count = smart_rows(slug) if kind=='sr' else portal_rows(label)
-            return key,rows,count,''
-        res = requests.get(ENDPOINT[kind].format(slug),timeout=(5,20))
+            return key,rows,count,'' if rows else 'no usable detail pages'
+        res = requests.get(ENDPOINT[kind].format(slug),timeout=(5,20),allow_redirects=False)
+        if res.is_redirect:
+            return key,[],0,'redirect'
         res.raise_for_status()
         body = res.json()
         for j in (body if kind=='lever' else body['jobs']):
@@ -287,8 +517,10 @@ def read_board(item):
                 continue
             rows.append((key+'/'+str(j['id']),label.replace('_',' '),plain(j.get('title') or j.get('text')),plain(loc),url,plain(desc),j.get('first_published') or j.get('publishedAt') or j.get('createdAt')))
         count = len(body if kind=='lever' else body['jobs'])
-        return key, rows, count, ''
-    except (requests.RequestException,KeyError,ValueError,TypeError,AttributeError) as e:
+        usable = any(trusted(j.get('absolute_url') or j.get('hostedUrl') or j.get('jobUrl') or '') and
+                     (j.get('title') or j.get('text')) for j in (body if kind=='lever' else body['jobs']))
+        return key, rows if usable else [], count, '' if usable else 'empty or no supported links'
+    except (requests.RequestException,KeyError,ValueError,TypeError,AttributeError,IndexError) as e:
         if kind in ('sr','portal') and isinstance(e,ValueError) and str(e).startswith(('HTTP ','no public','listing restricted','robots unavailable')):
             return key,[],0,str(e)[:35]
         return key, [], 0, str(getattr(getattr(e,'response',None),'status_code',None) or type(e).__name__)
@@ -416,83 +648,42 @@ def message(batch):
     return '\n\n'.join(render(j) for j in batch)+'\n\nCheck eligibility before applying. Never pay a recruitment fee.\n'+CHANNEL
 
 def plan_batches(valid, today, now):
-    # Raise the cumulative target throughout the day. Recover at most two missed batches.
-    minutes = (now.hour-8)*60+now.minute
-    slot = minutes//90
-    if not 0<=slot<9 or any(r['slot']==slot for r in today):
+    # Posting hours stay in IST. Neither earlier messages nor the daily total cap new matches.
+    if not dt.time(8) <= now.time() < dt.time(21,30):
         return []
-    if any(r.get('at') and now.timestamp()-r['at'] < 1800 for r in today):
-        return []
-    remaining = min(15, min(30,5+slot*3+int(slot==8))-sum(r['count'] for r in today))
-    queue = list(valid)
+    todo = list(valid)
     batches = []
-    while remaining>0 and queue and len(batches)<3:
+    while todo:
         batch = []
-        for unique in (True,False):
-            for j in queue[:]:
-                if len(batch)>=min(5,remaining):
+        for diversity in (2,1,0):
+            for j in todo[:]:
+                if len(batch)>=5:
                     break
-                if any(x['company']==j['company'] or (unique and x['city']==j['city']) for x in batch):
+                if any((diversity and x['company']==j['company']) or
+                       (diversity==2 and x['city']==j['city']) for x in batch):
                     continue
-                if len(message(batch+[j]))<3600:
+                if len(message(batch+[j]).encode('utf-16-le'))<=7800:
                     batch.append(j)
-                    queue.remove(j)
+                    todo.remove(j)
         if not batch:
-            break
+            raise ValueError('An individual listing is too long to deliver')
         batches.append(batch)
-        remaining -= len(batch)
     return batches
 
+PENDING = Path('pending.json')
 
-# One-off preview only. Read public listings, never submit applications or send messages.
-CANDIDATES = {"gh":"airtable algolia amplitude anthropic appian atlassian bigcommerce block blockxyz box braze canva carta checkr cloudbees cloudera confluent contentful coreweave cribl crowdstrike customerio dbt databricksindia datarobot deepmind docusign doordash dropboxjobs druva duolingo edx elasticsearch epicgames etsy everbridge expediagroup fastly fidelity flex flywire freshworks front gemini github globallogic grammarly groupon grubhub guidewire gusto harness hashicorp hellofresh hubspot hyland icertis instacart intercom jamcity janeapp jfrog justworks klaviyo lattice launchdarkly lendingclub lightspeed linkedin logitech lucid lyrahealth mapbox marqeta masterclass mattermost medium miro mondaycom mozilla natera netskope nvidia okcoin okx opentable opendoor optum outbrain outreach pagerduty palantir patreon paypal peloton pipe pipedrive plaid playstation postmanlabs qualtrics quora rapid7 redditjobs remitly ripple robinhood roblox roku samsara scaleai segment servicenow shopify singleops slack snap snyk snowflake soundcloud splunk squarespace stackadapt stackoverflow starburst strava sumologic surveymonkey symphony synopsys taboola tanium teladochealth thetradedesk tiktok toast unity upstart upwork vimeo visa walmart webflow wework wise wix workday zendesk zoom zeta zillow zocdoc zomato zynga dream11 swiggy cred flipkart indmoney payu pinelabs policybazaar phonepe phonepeprivate freshdesk jupiter moneyview meesho lalamove log9 rippling slice smallcase stockx urbancompany zerodha zepto quintiles ikshealth truecaller postmaninc chargebeeinc genpact wipro accenture kpmg deloitte tcs infosys hcltech turing persisting globant thoughtworksinc bharatpe blackrock goldmansachs fidelityinvestments hsbc citibank standardchartered dbsbank barclays deutschebank morningstar factset wellsfargo statestreet janestreet hudsonrivertrading akunacapital virtufinancial drw jumptrading point72 millennium worldquantresearch arista aristanetworks appliedintuition alloy asapp avride axon blend bloomreach branch browsersstack calendly careem carwow catonetworks chegg circle cloudkitchens cloudsmith codecov codility coindcx coinswitch commercetools continuumglobal coralogix courseracareers cprime crunchtime dlocal dunnhumby edelman egnyte endemic epam eventbrite exabeam extrahop fenix financialtimes freshprints fundingsocieties gojek gofundme gopuff grab greyorange hellosign hims hers hologic hpe indeed infoblox inflection intercontinentalexchange ironclad jamf jobber jumio kafka kayak keyfactor lendi lime livenation looptalent magiceden makemytrip manta medidata medpace miq mulesoft n26 navan netlify nextdoor nice niantic noom notional nutrafol ola olaelectric omadahealth onetrust opendoorcareers oscar oscarhealth palta pax8 paypaljobs payoneer pepsico personio planet pmi purespectrum qualys quantumscape questrade rakuten redpanda refinitiv relativity relx revolut ria ringcentral rocketmortgage rubrikinc salesforce samsung scale servicetitan shipbob shiprocket singular slalom smartbear softwareone solarwinds sony sophos spacex sprintox square striim suse swiggyinstamart tempustech theforkthoughtspot thoughtspot timescale tradeshift tripactions trivago tusimple uber udacity uniphore universalmusic vanta venafi veritone vertafore viator vikingglobal vistaprint voxmedia warnerbros webengage xero yext yotpo zeno zenoti ziprecruiter zoho","lever":"spotify netflix atlassian palantir plaidjobs zeta dreamgamestudios dream11careers dreamsports coindcx coinswitch zomato razorpay swiggy cred myntra flipkart urbancompany payu phonepe groww sliceit jupitermoney indmoney clevertap chargebee moengage postman browserstack eightfold deloitte infosys tcs accenture wipro hcltech thoughtworks globant applovin avantstay balbix bausch benchling bluevine brightchamps canva clari cloudflare confluent coursera crypto csg cvent dataiku datarobot deliveroo delphix digitalocean dnb dreamgames dunzo elastic epam eventbrite exotel farfetch finastra fiserv flohealth freshworks geotab gitlab globallogic grafana greenlight guidewire happay harness hasura haptik impact incorta innovaccer instabase intuit ischool itechart jumio kerv koinworks leapsome lime logitech lucidhq lyft matchgroup mattermost medallia medpace medrio mindtickle mixpanel mobilityware monetizemore montecarlo mphasis netomi newfold nirvanahq nvidia ola opentable opswat oracle outreach paperlessparts payoneer paypay peopleai perplexity pionex postdot procore qualtrics quantummetric quora rapid7 recurly redhat remofirst revolut rippling roblox rocketlab salesforce samsara scaleai sezzle shieldai shopify skyscanner smartbear snap softwareone sourcegraph sprinto stackadapt strava sunrise tableau take2 techmahindra telus thoughtspot tide tinder toptal truelayer turing udacity udemy uniphore uplift upstox usertesting veevasystems vimeo visa webflow wework wise xero zendesk zepto zerodha zscaler zynga","ash":"airbyte airwallex anthropic apartments argilla astral attitude automattic beeper betterup bolt browserstack calendly canva chargebee clerk clay cloudflare codeium coinbase copyai customerio datadog daytona deelinc descript devrev discord doordash drata duna e2b elevenlabs emera emergent env0 exa fal fathom firecrawl flyio formance framer functionhealth gamma gitlab gitpod glean gocardless gohighlevel grafana groq hasura hedra hex hightouch hubspot huggingface incidentio intercom jellyfish juniper kalshi krea kraken lattice lemlist livekit lovable magic manta modal monzo notionlabs nowports notdiamond opal openrouter openzeppelin ordinate plain planetscale polar primer prisma productboard railway raycast remote render resend retellai rippling robinhood runway sanity scale scaleai semgrep shopify slack smithery sourcegraph spacelift sprinto stackblitz stripe superhuman synthesia tella temporal together toptal turing typesense uniswap unstructured upwork vanta vector veed voiceflow warp webflow weightsandbiases windsurf wise workos zapier zenbusiness zeta zerodha zepto zerohash zora","sr":"Infosys InfosysLimited Wipro TCS Accenture Cognizant HCLTechnologies TechMahindra Genpact Deloitte KPMG PwC McKinseyCompany Capco Thoughtworks NTTDATA DXCTechnology IBM Oracle Microsoft Amazon HSBC Barclays Citi DeutscheBank StandardChartered UBS BlackRock BNPParibas NatWestGroup Mastercard AmericanExpress PayPal Wise Revolut Stripe Adyen PayU Worldline FISGlobal FidelityInternational StateStreet MUFG BankOfAmerica SocieteGenerale Optum IQVIA ICON ThermoFisherScientific DrReddysLaboratories Cipla Sanofi Novartis Roche GSK Bayer Merck MSD Medtronic Philips GEHealthCare SiemensHealthineers Intuitive AbbVie Fortrea Parexel R1RCM OmegaHealthcare WNS WNSGlobalServicesPrivateLimited Concentrix Teleperformance TTEC EXL Capita NECSoftwareSolutions NCSGroup Version1 Devoteam Endava Nagarro EPAMSystems Virtusa GlobalLogic LTI IntellectDesignArena PersistentSystems SopraSteriaIndia BoschGlobalSoftwareTechnologies Siemens ABB SchneiderElectric Honeywell Eaton Emerson Caterpillar Airbus Boeing RollsRoyce MercedesBenz BMWGroup VolvoGroup TataMotors Mahindra Valeo Forvia MagnaInternational ZFGroup Vestas Alstom Hitachi HitachiEnergy KONE AtlasCopco JohnsonControls Danfoss DeltaElectronics SamsungElectronics Sony Intel AMD Qualcomm Broadcom MicronTechnology NVIDIA AnalogDevices NXP RenesasElectronics AppliedMaterials ASML LamResearch SeagateTechnology HewlettPackardEnterprise DellTechnologies Lenovo NetApp Cisco AristaNetworks JuniperNetworks Ericsson Nokia MotorolaSolutions Vodafone VodafoneIdea Jio Airtel OrangeBusinessServices AkamaiTechnologies Cloudflare Zscaler Fortinet CyberArk CheckPointSoftwareTechnologies Rubrik Salesforce Snowflake Atlassian Zoho SAP Workday DocuSign LinkedIn Dropbox Slack Twitter Canva Adobe Autodesk Intuit Informatica Genesys Dynatrace QAD IFS Infor Avaloq Temenos Finastra SSCTechnologies Broadridge Morningstar FactSet SPGlobal Moody DeloitteUSI Aon MarshMcLennan WillisTowersWatson Gallagher SwissRe AXA Allianz ZurichInsuranceGroup Walmart Target AmazonIndia Flipkart Myntra Meesho Tesco TescoBengaluru METROGlobalSolutionCenter HMerchants IKEAGroup Decathlon Nike Adidas Puma Unilever Nestle PepsiCo CocaCola MondelezInternational KraftHeinz ABInBev Diageo RedBull Cargill ADM LouisDreyfusCompany BASF Dow Henkel AveryDennison SaintGobain Sika ColgatePalmolive ProcterGamble DHL FedEx UPS Expeditors Maersk DPWorld KuehneNagel CMA Flexport Uber Grab DeliveryHero foodpanda Zomato Swiggy Bookingcom Agoda Tripadvisor ExpediaGroup Amadeus Sabre MarriottInternational Hilton Hyatt RadissonHotelGroup IHG Accor MinorInternational AirAsia Emirates QatarAirways Indigo PublicisSapient Dentsu Ogilvy WPP Ipsos GfK Nielsen Kantar InformaGroup ThomsonReuters Elsevier SpringerNature Pearson McGrawHill Coursera Udemy UpGrad Byjus Unacademy BYJUS UbisoftIndia ElectronicArts Gameloft PlayStation RockstarGames Sportradar Entain Evolution Playtech BetssonGroup JLL CBRE Colliers Arcadis AtkinsRealis Jacobs WSP AECOM2 MottMacDonald EgisGroup Assystem AFRY Veolia WoodMackenzie SiaPartners RolandBerger Kearney BainCompany Guidehouse ZSAssociates PAConsulting ProcoreTechnologies Square Block CashApp SmartRecruiters BambooHR RobertBoschGroup EurofinsScientific"}
-
-def audit_public_boards():
-    from threading import Lock
-    locks = {k:Lock() for k in CANDIDATES}
-    def inspect(item):
-        kind,slug = item
-        try:
-            with locks[kind]:
-                time.sleep(0.38)
-            if kind=='sr':
-                api = 'https://api.smartrecruiters.com/v1/companies/'+slug+'/postings'
-                data = public_get(api,params={'country':'in','limit':10}).json()['content']
-                if not data: return
-                name = data[0]['company']['name']
-                if not any(str(x['location'].get('country')).lower()=='in' for x in data): return
-            else:
-                api = ENDPOINT[kind].format(slug).split('?')[0] if kind=='gh' else ENDPOINT[kind].format(slug)
-                payload = public_get(api).json()
-                data = payload if kind=='lever' else payload['jobs']
-                if not data: return
-                field = {'gh':'absolute_url','lever':'hostedUrl','ash':'jobUrl'}[kind]
-                if not any(trusted(x.get(field,'')) and (x.get('title') or x.get('text')) for x in data): return
-                if kind=='gh':
-                    name = public_get(api[:-5]).json()['name']
-                else:
-                    host = 'jobs.lever.co' if kind=='lever' else 'jobs.ashbyhq.com'
-                    site = public_get('https://'+host+'/'+slug).text
-                    title = re.search(r'<title[^>]*>(.*?)</title>',site,re.I|re.S)
-                    name = plain(title[1]) if title else slug
-                    name = re.sub(r'^(?:Jobs at |Careers at )|(?: Jobs| Careers| - Job Board| - Open Positions)$','',name,flags=re.I)
-                    if name.lower() in ('ashby','jobs','job board','careers','lever',''): name = slug
-            name = re.sub(r'[^a-zA-Z0-9 .&()+-]','',name).strip()[:65]
-            if name: return [kind,slug,name,len(data)]
-        except Exception:
-            return
-    tasks = {k:[(k,s) for s in v.split() if s.lower() not in {a.split(':')[0].lower() for a in SOURCES[k]}] for k,v in CANDIDATES.items()}
-    items = [a[i] for i in range(max(map(len,tasks.values()))) for a in tasks.values() if i<len(a)]
-    with ThreadPoolExecutor(10) as executor:
-        found = [x for x in executor.map(inspect,items) if x]
-    with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-        print(f'## Public board audit · {len(found)} nonempty of {len(items)} additional candidates',file=f)
-        print(file=f)
-        for row in sorted(found): print('    '+json.dumps(row),file=f)
+def save_pending(jobs):
+    content = json.dumps(sorted(jobs,key=lambda j:j['id']),ensure_ascii=False,indent=1)+chr(10)
+    if PENDING.exists() and PENDING.read_text(encoding='utf8')==content:
+        return
+    if not jobs and not PENDING.exists():
+        return
+    PENDING.write_text(content,encoding='utf8')
+    for args in (['add','--','pending.json'],['commit','-m','Update verified job queue [skip ci]','--','pending.json'],['push','origin','HEAD:main']):
+        subprocess.run(['git',*args],check=True)
 
 def collect(mode):
-    if mode=='preview':
-        return audit_public_boards()
+    started = time.monotonic()
     boards = [(k,b) for k,v in SOURCES.items() for b in v]
     results = list(ThreadPoolExecutor(8).map(read_board,boards))
     state = json.loads(Path('published.json').read_text()) if Path('published.json').exists() else []
@@ -518,9 +709,23 @@ def collect(mode):
                 seen.update(keys(j))
                 pool.append(j)
     pool.sort(key=lambda j:(j['date'],j['score']),reverse=True)
-    sample = pool[:80]
+    prior = json.loads(PENDING.read_text(encoding='utf8')) if PENDING.exists() else []
+    waiting = {j['id']:j.get('queued',DAY) for j in prior}
+    active = {k+'/'+s.split(':')[0] for k,s in boards}
+    for j in prior:
+        if j['id'].rsplit('/',1)[0] not in active or not trusted(j['url']) or set(keys(j)) & seen:
+            continue
+        if j.get('date') and (NOW.date()-dt.date.fromisoformat(j['date'])).days>45:
+            continue
+        if (NOW.date()-dt.date.fromisoformat(j.get('queued',DAY))).days>7:
+            continue
+        pool.append(j)
+        seen.update(keys(j))
+    sample = pool
     valid = [j for j,v in zip(sample,ThreadPoolExecutor(4).map(valid_link,sample)) if v]
     rejected['link not confirmed']=len(sample)-len(valid)
+    for j in valid:
+        j['queued'] = waiting.get(j['id'],DAY)
     hour = NOW.hour
     slot = (hour-8)*60+NOW.minute
     slot = slot//90
@@ -533,18 +738,20 @@ def collect(mode):
     # Give remote and healthcare roles a place in a mixed batch when available.
     picks = [next((j for j in valid if j['group']==g),None) for g in ('InternationalRemote','RemoteIndia','MedicalCoding')]
     valid = [j for j in picks if j] + [j for j in valid if j not in picks]
-    batches = plan_batches(valid,today,NOW)
+    valid.sort(key=lambda j:j['queued'])
+    batches = plan_batches(valid,today,dt.datetime.now(IST))
     preview = plan_batches(valid,[],NOW.replace(hour=8,minute=15))
     batch = batches[0] if batches else (preview[0] if preview else [])
     summary = [f'## {DAY} · {mode} · India job tracker',
         f'{len(results)-len(failed)} boards responding / {len(results)} attempted',
         f'{sum(x[2] for x in results)} jobs scanned · {sum(len(x[1]) for x in results)} India or worldwide candidates',
-        f'{len(pool)} eligible before link checks · {len(valid)} links verified in first {len(sample)}',
+        f'{len(pool)} eligible before link checks · {len(valid)} links verified out of {len(sample)}',
         f'{sum(r["count"] for r in today if r["status"]=="published")} published today before this run',
-        f'Planned for this window · {sum(map(len,batches))} jobs in {len(batches)} messages · daily cap 30',
+        f'Planned for this window · {sum(map(len,batches))} jobs in {len(batches)} messages · no daily cap',
         f'{sum(1 for j in valid if j["city"]=="Worldwide")} worldwide remote · {sum(1 for j in valid if j["mode"]=="Remote" and j["city"]!="Worldwide")} remote with Indian location',
         'Verified by category · '+str(dict(collections.Counter(j['group'] for j in valid))),
-        'Skipped · '+str(dict(rejected)), 'Unavailable · '+', '.join(failed), 'India by board · '+', '.join(counts), 'Unconfirmed links · '+', '.join(j['id'] for j in sample if j not in valid)]
+        'Skipped · '+str(dict(rejected)), 'Unavailable · '+', '.join(failed), 'India or worldwide by board · '+', '.join(counts), 'Unconfirmed links · '+', '.join(j['id'] for j in sample if j not in valid)]
+    summary.append('Active sources · '+', '.join(x.split('=')[0] for x in counts))
     for j in valid:
         summary.append('- '+html.escape(j['company']+' | '+j['title']+' | '+j['city']+' | '+j['exp']+' | '+str(j['score']))+' '+j['url'])
     if batch:
@@ -553,16 +760,18 @@ def collect(mode):
     if 'GITHUB_STEP_SUMMARY' in os.environ:
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
             f.write('\n\n'.join(summary)+'\n')
-    if not any(x[2] for x in results):
+    if not counts:
         raise SystemExit('All sources empty or unavailable')
     if batch:
         print('Preview',message(batch))
+    if mode=='live':
+        save_pending(valid)
     if mode=='live' and batches:
         check()
         for index,batch in enumerate(batches):
             if index:
-                time.sleep(60)
-            if dt.datetime.now(IST).time()>=dt.time(21,30):
+                time.sleep(20)
+            if time.monotonic()-started>1450 or not dt.time(8)<=dt.datetime.now(IST).time()<dt.time(21,30):
                 break
             dispatch(batch,state,slot)
             post = 'https://t.me/'+CHANNEL[1:]+'/'+str(state[-1]['message_id'])
@@ -570,8 +779,10 @@ def collect(mode):
             if 'GITHUB_STEP_SUMMARY' in os.environ:
                 with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
                     f.write(f'\n\n[Published {len(batch)} jobs]({post})\n')
+        delivered = {key for r in state for key in r['keys']}
+        save_pending([j for j in valid if not set(keys(j)) & delivered])
     else:
-        print('No publication · preview, quiet hours, occupied slot or no new matches')
+        print('No publication · preview, quiet hours or no new matches')
 
 def selftest():
     def sample(title='Analyst',loc='Pune',desc='BCA with 0-2 years of experience with SQL'):
@@ -590,10 +801,12 @@ def selftest():
     assert sample(loc='Remote',desc='Hiring worldwide. 1 year of experience')['city']=='Worldwide'
     test_jobs = [dict(sample(),company=str(i)) for i in range(40)]
     at = NOW.replace(hour=20,minute=15)
-    assert list(map(len,plan_batches(test_jobs,[],at)))==[5,5,5]
+    assert list(map(len,plan_batches(test_jobs,[],at)))==[5]*8
     assert not plan_batches(test_jobs,[],at.replace(hour=6))
-    assert not plan_batches(test_jobs,[dict(slot=8,count=5)],at)
-    assert len(plan_batches(test_jobs,[dict(slot=4,count=29)],at)[0])==1
+    assert not plan_batches(test_jobs,[],at.replace(hour=21,minute=30))
+    assert sum(map(len,plan_batches(test_jobs,[dict(slot=8,count=50)],at)))==40
+    same = [dict(sample(),id=str(i)) for i in range(107)]
+    assert [j['id'] for b in plan_batches(same,[],at) for j in b]==[str(i) for i in range(107)]
     assert isinstance(sample('Senior Analyst'),str)
     assert isinstance(sample('Team Leader'),str)
     assert isinstance(sample('Payments - DGM - Delhi'),str)
@@ -605,7 +818,25 @@ def selftest():
     assert not trusted('http://localhost/1')
     assert '&lt;' in render(sample('Analyst <Test>'))
     assert len(set(keys(sample())+keys(sample())))==3
+    # Simulate a busy day, including jobs past the old 80-link cutoff.
+    import contextlib, io, tempfile
     from unittest.mock import patch
+    fake_rows = [('gh/demo/'+str(i),'Test Company','Junior Analyst '+str(i),'Pune',
+                  'https://jobs.lever.co/demo/'+str(i),'BCA. SQL. 0-2 years of experience',DAY) for i in range(107)]
+    with tempfile.TemporaryDirectory() as work, contextlib.redirect_stdout(io.StringIO()), \
+         patch(__name__+'.SOURCES',{'gh':['demo:Test']}), \
+         patch(__name__+'.read_board',return_value=('gh/demo',fake_rows,len(fake_rows),'')), \
+         patch(__name__+'.valid_link',return_value=True) as links, \
+         patch(__name__+'.PENDING',Path(work)/'pending.json'), \
+         patch(__name__+'.tg') as no_send, patch.dict(os.environ,{},clear=True):
+        collect('preview')
+        assert links.call_count==107
+        no_send.assert_not_called()
+        with patch('subprocess.run'):
+            save_pending([sample()])
+            assert json.loads(PENDING.read_text())[0]['id']=='test/1'
+            save_pending([])
+            assert json.loads(PENDING.read_text())==[]
     with patch(__name__+'.tg',return_value={'message_id':123}) as api, patch(__name__+'.persist') as save:
         state = []
         dispatch([sample()],state,0)
@@ -620,7 +851,7 @@ def selftest():
         except OSError:
             pass
         api.assert_not_called()
-    print('Filter, HTML, duplicate and destination checks passed')
+    print('107-job scan, batch, queue, eligibility, duplicate and destination tests passed')
 
 if __name__=='__main__':
     selftest()
