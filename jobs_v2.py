@@ -419,7 +419,7 @@ def plan_batches(valid, today, now):
         return []
     if any(r.get('at') and now.timestamp()-r['at'] < 1800 for r in today):
         return []
-    remaining = min(15, min(30,5+slot*3)-sum(r['count'] for r in today))
+    remaining = min(15, min(30,5+slot*3+int(slot==8))-sum(r['count'] for r in today))
     queue = list(valid)
     batches = []
     while remaining>0 and queue and len(batches)<3:
