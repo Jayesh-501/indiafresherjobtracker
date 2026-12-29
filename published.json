@@ -57,7 +57,7 @@
   "day": "2026-12-29",
   "slot": -1,
   "at": 1798568963,
-  "status": "reserved",
+  "status": "published",
   "keys": [
    "gh/freshprints/6303028004",
    "https://job-boards.greenhouse.io/freshprints/jobs/6303028004",
@@ -75,6 +75,7 @@
    "https://jobs.smartrecruiters.com/NielsenIQ/744000164986547-technical-support-specialist",
    "nielseniqtechnicalsupportspecialistpune"
   ],
-  "count": 5
+  "count": 5,
+  "message_id": 8
  }
 ]
