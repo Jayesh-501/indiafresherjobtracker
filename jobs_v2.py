@@ -21,25 +21,25 @@ NOW = dt.datetime.now(IST)
 DAY = NOW.date().isoformat()
 SOURCES = {
     'gh': '''
-        stripe:Stripe groww:Groww cloudflare:Cloudflare twilio:Twilio 
-        databricks:Databricks okta:Okta rubrik:Rubrik glance:Glance 
-        inmobi:InMobi rzr:RZR_Global gleanwork:Glean celonis:Celonis 
-        knowbe4:KnowBe4 instawork:Instawork machinify-india:Machinify capco:Capco 
-        smartsheet:Smartsheet coherehealth:Cohere_Health acurussolutions:Acurus_Solutions altevarcm:Alteva_RCM 
-        truveta:Truveta redwoodsoftware:Redwood_Software alphagrepsecurities:AlphaGrep mitsogoinc:Mitsogo 
-        accordionindia:Accordion flexport:Flexport energyexemplarllc:Energy_Exemplar yipitdatajobs:YipitData 
-        commvault:Commvault spauldingridge:Spaulding_Ridge worldquant:WorldQuant globalhealthcareexchangeinc:GHX 
+        stripe:Stripe groww:Groww cloudflare:Cloudflare twilio:Twilio
+        databricks:Databricks okta:Okta rubrik:Rubrik glance:Glance
+        inmobi:InMobi rzr:RZR_Global gleanwork:Glean celonis:Celonis
+        knowbe4:KnowBe4 instawork:Instawork machinify-india:Machinify capco:Capco
+        smartsheet:Smartsheet coherehealth:Cohere_Health acurussolutions:Acurus_Solutions altevarcm:Alteva_RCM
+        truveta:Truveta redwoodsoftware:Redwood_Software alphagrepsecurities:AlphaGrep mitsogoinc:Mitsogo
+        accordionindia:Accordion flexport:Flexport energyexemplarllc:Energy_Exemplar yipitdatajobs:YipitData
+        commvault:Commvault spauldingridge:Spaulding_Ridge worldquant:WorldQuant globalhealthcareexchangeinc:GHX
         ethoslife:Ethos taketwo:Take-Two razorpaysoftwareprivatelimited:Razorpay
     '''.split(),
     'lever': '''
-        meesho:Meesho fampay:Fam paytm:Paytm pditechnologies:PDI_Technologies 
-        dozee:Dozee termgrid:Termgrid weloglobal:Welo_Data thinkahead:AHEAD 
-        drivetrain:Drivetrain brillio-2:Brillio lingarogroup:Lingaro ion:ION 
+        meesho:Meesho fampay:Fam paytm:Paytm pditechnologies:PDI_Technologies
+        dozee:Dozee termgrid:Termgrid weloglobal:Welo_Data thinkahead:AHEAD
+        drivetrain:Drivetrain brillio-2:Brillio lingarogroup:Lingaro ion:ION
         paytmpayments:Paytm_Payments_Services
     '''.split(),
     'ash': '''
-        notion:Notion saturnlabs:Saturn_Labs verint:Verint aiprise:AiPrise 
-        certifyos:CertifyOS bolna:Bolna sentilink:SentiLink rezolv:Rezolv 
+        notion:Notion saturnlabs:Saturn_Labs verint:Verint aiprise:AiPrise
+        certifyos:CertifyOS bolna:Bolna sentilink:SentiLink rezolv:Rezolv
         ontic:Ontic Abound:Abound
     '''.split(),
 }
@@ -84,44 +84,43 @@ def trusted(url):
     except ValueError:
         return False
 
-
 # Each entry is an employer board identifier, not a keyword search.
 SOURCES['gh'] += '''
     canonical:Canonical gitlab:GitLab elastic:Elastic remotecom:Remote
-    coinbase:Coinbase mongodb:MongoDB grafanalabs:Grafana_Labs cloudinary:Cloudinary
-    postman:Postman mixpanel:Mixpanel asana:Asana figma:Figma duolingo:Duolingo
+    coinbase:Coinbase mongodb:MongoDB grafanalabs:Grafana_Labs
+     mixpanel:Mixpanel asana:Asana figma:Figma duolingo:Duolingo
     airbnb:Airbnb reddit:Reddit pinterest:Pinterest dropbox:Dropbox zscaler:Zscaler
-    sentinelone:SentinelOne datadog:Datadog newrelic:New_Relic fivetran:Fivetran
-    dbtlabsinc:dbt_Labs cockroachlabs:Cockroach_Labs couchbase:Couchbase
-    clickhouse:ClickHouse yugabyte:Yugabyte digitalocean:DigitalOcean
-    akamai:Akamai purestorage:Pure_Storage nutanix:Nutanix zoominfo:ZoomInfo
+     datadog:Datadog newrelic:New_Relic fivetran:Fivetran
+     cockroachlabs:Cockroach_Labs
+     yugabyte:Yugabyte
+     purestorage:Pure_Storage  zoominfo:ZoomInfo
     adyen:Adyen affirm:Affirm brex:Brex sofi:SoFi chime:Chime
-    interactivebrokers:Interactive_Brokers arcesium:Arcesium towerresearchcapital:Tower_Research_Capital
-    imc:IMC optiver:Optiver flowtraders:Flow_Traders klarna:Klarna
-    thoughtworks:Thoughtworks publicissapient:Publicis_Sapient oliver:OLIVER
-    highradius:HighRadius chargebee:Chargebee clevertap:CleverTap moengage:MoEngage
-    sproutgeneral:Sprout_Social browserstack:BrowserStack hackerone:HackerOne
-    hackerrank:HackerRank coursera:Coursera udemy:Udemy discord:Discord
-    duffel:Duffel tripadvisor:Tripadvisor deliveroo:Deliveroo lyft:Lyft
-    wayfair:Wayfair workato:Workato kyndryl:Kyndryl innovaccer:Innovaccer
-    collectivehealth:Collective_Health springhealth:Spring_Health
+      towerresearchcapital:Tower_Research_Capital
+    imc:IMC optiver:Optiver flowtraders:Flow_Traders
+      oliver:OLIVER
+    highradius:HighRadius
+
+    hackerrank:HackerRank   discord:Discord
+     tripadvisor:Tripadvisor deliveroo:Deliveroo lyft:Lyft
+     workato:Workato
+    collectivehealth:Collective_Health
 '''.split()
 SOURCES['lever'] += '''
-    binance:Binance kraken:Kraken plaid:Plaid rackspace:Rackspace
-    vimeo:Vimeo cognite:Cognite walkme:WalkMe
-    coupa:Coupa blackline:BlackLine highspot:Highspot mimik:Mimik
-    dunnhumby:dunnhumby nielsen:Nielsen nium:Nium dream11:Dream_Sports
-    slice:Slice jar:Jar inshorts:Inshorts quizizz:Quizizz
-    welocalize:Welocalize appen:Appen telusinternational:TELUS_International
-    veeva:Veeva iherb:iHerb qventus:Qventus
+    binance:Binance   rackspace:Rackspace
+      walkme:WalkMe
+    coupa:Coupa  highspot:Highspot
+     nielsen:Nielsen nium:Nium
+
+     appen:Appen
+    veeva:Veeva
 '''.split()
 SOURCES['ash'] += '''
-    deel:Deel zapier:Zapier linear:Linear replit:Replit supabase:Supabase
+     zapier:Zapier linear:Linear replit:Replit supabase:Supabase
     vercel:Vercel openai:OpenAI elevenlabs:ElevenLabs cohere:Cohere
-    perplexity:Perplexity cursor:Cursor ramp:Ramp mercury:Mercury
+    perplexity:Perplexity  ramp:Ramp mercury:Mercury
     posthog:PostHog sentry:Sentry ashby:Ashby docker:Docker
-    gitbook:GitBook sourcegraph:Sourcegraph langchain:LangChain
-    composio:Composio browserbase:Browserbase sarvam:Sarvam_AI
+    gitbook:GitBook  langchain:LangChain
+    composio:Composio  sarvam:Sarvam_AI
     mercor:Mercor quora:Quora revenuecat:RevenueCat
 '''.split()
 SOURCES['sr'] = '''
@@ -138,9 +137,7 @@ SOURCES['sr'] = '''
 PORTALS = {
     'Deloitte':'https://southasiacareers.deloitte.com/go/Deloitte-India/718244/',
     'EY':'https://careers.ey.com/search/?q=analyst&locationsearch=India',
-    'SAP':'https://jobs.sap.com/search/?q=associate&locationsearch=India',
     'Capgemini':'https://careers.capgemini.com/search/?q=analyst&locationsearch=India',
-    'Infosys':'https://career.infosys.com/',
 }
 SOURCES['portal'] = [name+':'+name for name in PORTALS]
 ALLOWED += ('jobs.smartrecruiters.com', 'careers.smartrecruiters.com', 'canonical.com',
@@ -152,6 +149,8 @@ WORLD = r'\b(?:worldwide|world[- ]wide|anywhere in the world|global remote|remot
 def region(loc, title, desc):
     loc = plain(loc)
     if has(r'\b(?:excluding|except|outside|not available in|not open to|cannot hire in)\s+(?:candidates in )?India\b',loc+' '+desc):
+        return ''
+    if has(r'\b(?:remote|work from home)\b',loc+' '+title) and has(r'\b(?:US|USA|UK|Europe|Canada|United States|EU)[ -]only\b|(?:must|need to) (?:be based|reside|live|be located|be authorized to work) in (?:the )?(?:USA?|UK|United States|Canada|United Kingdom|Europe)\b',desc):
         return ''
     if has(r'\b('+CITIES+r')\b',loc):
         return loc
@@ -227,12 +226,14 @@ def smart_rows(slug):
     jobs = public_get(api,params={'country':'in','limit':50}).json()['content']
     rows = []
     checked = 0
+    jobs.sort(key=lambda j: (not bool(has(ENTRY,plain(j.get('name')))),
+                             not bool(has(r'analyst|associate|executive|support|medical cod|technician|operations',plain(j.get('name'))))))
     for j in jobs:
         place = j.get('location') or {}
         title = plain(j['name'])
         if str(place.get('country')).lower()!='in' or has(SENIOR,title):
             continue
-        if checked>=5:
+        if checked>=8:
             break
         checked += 1
         jid = str(j['id'])
@@ -271,12 +272,16 @@ def read_board(item):
             elif kind == 'ash':
                 loc, url, desc = j['location'], j['jobUrl'], j.get('descriptionPlain')
                 if j.get('isRemote'):
-                    loc += ' (Remote)'
+                    other = [plain(x.get('location')) for x in (j.get('secondaryLocations') or []) if isinstance(x,dict)]
+                    india = next((x for x in other if has(r'\bIndia\b',x)),None)
+                    loc = (india or loc or '')+' (Remote)'
             else:
                 loc, url = j['categories'].get('location',''), j['hostedUrl']
                 desc = ' '.join([j.get('descriptionPlain') or '']+[x['content'] for x in j.get('lists',[])])
                 if j.get('workplaceType') == 'remote':
-                    loc += ' (Remote)'
+                    locations = j['categories'].get('allLocations') or []
+                    india = next((x for x in locations if isinstance(x,str) and has(r'\bIndia\b',x)),None)
+                    loc = (india or loc or '')+' (Remote)'
             loc = region(loc,j.get('title') or j.get('text') or '',plain(desc) if has(r'remote|worldwide|anywhere',loc or '') else '')
             if not loc:
                 continue
@@ -410,7 +415,6 @@ def dispatch(batch, state, slot):
 def message(batch):
     return '\n\n'.join(render(j) for j in batch)+'\n\nCheck eligibility before applying. Never pay a recruitment fee.\n'+CHANNEL
 
-
 def plan_batches(valid, today, now):
     # Raise the cumulative target throughout the day. Recover at most two missed batches.
     minutes = (now.hour-8)*60+now.minute
@@ -481,19 +485,21 @@ def collect(mode):
     picks = [next((j for j in valid if j['group']==g),None) for g in ('InternationalRemote','RemoteIndia','MedicalCoding')]
     valid = [j for j in picks if j] + [j for j in valid if j not in picks]
     batches = plan_batches(valid,today,NOW)
-    batch = batches[0] if batches else valid[:5]
+    preview = plan_batches(valid,[],NOW.replace(hour=8,minute=15))
+    batch = batches[0] if batches else (preview[0] if preview else [])
     summary = [f'## {DAY} · {mode} · India job tracker',
         f'{len(results)-len(failed)} boards responding / {len(results)} attempted',
-        f'{sum(x[2] for x in results)} jobs scanned · {sum(len(x[1]) for x in results)} India location hits',
+        f'{sum(x[2] for x in results)} jobs scanned · {sum(len(x[1]) for x in results)} India or worldwide candidates',
         f'{len(pool)} eligible before link checks · {len(valid)} links verified in first {len(sample)}',
         f'{sum(r["count"] for r in today if r["status"]=="published")} published today before this run',
         f'Planned for this window · {sum(map(len,batches))} jobs in {len(batches)} messages · daily cap 30',
+        f'{sum(1 for j in valid if j["city"]=="Worldwide")} worldwide remote · {sum(1 for j in valid if j["mode"]=="Remote" and j["city"]!="Worldwide")} remote with Indian location',
         'Verified by category · '+str(dict(collections.Counter(j['group'] for j in valid))),
         'Skipped · '+str(dict(rejected)), 'Unavailable · '+', '.join(failed), 'India by board · '+', '.join(counts), 'Unconfirmed links · '+', '.join(j['id'] for j in sample if j not in valid)]
     for j in valid:
         summary.append('- '+html.escape(j['company']+' | '+j['title']+' | '+j['city']+' | '+j['exp']+' | '+str(j['score']))+' '+j['url'])
     if batch:
-        summary.extend(['### Next batch (subject to availability)', ' • '.join(html.escape(j['company']+' — '+j['title']+' ('+j['city']+')') for j in batch)])
+        summary.extend(['### Scheduled batch' if batches else '### Example selection only (no delivery due)', ' • '.join(html.escape(j['company']+' — '+j['title']+' ('+j['city']+')') for j in batch)])
     print('\n'.join(summary))
     if 'GITHUB_STEP_SUMMARY' in os.environ:
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
@@ -530,6 +536,9 @@ def selftest():
     assert isinstance(sample(loc='Remote Europe'),str)
     assert isinstance(sample(loc='Remote Worldwide',desc='US only. 1 year of experience'),str)
     assert isinstance(sample(loc='Remote'),str)
+    assert isinstance(sample(loc='Remote India',desc='Canada only. 1 year of experience'),str)
+    assert isinstance(sample(loc='Remote Worldwide',desc='Except India. 1 year of experience'),str)
+    assert sample(loc='Remote',desc='Hiring worldwide. 1 year of experience')['city']=='Worldwide'
     test_jobs = [dict(sample(),company=str(i)) for i in range(40)]
     at = NOW.replace(hour=20,minute=15)
     assert list(map(len,plan_batches(test_jobs,[],at)))==[5,5,5]
