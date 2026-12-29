@@ -486,11 +486,9 @@ def audit_public_boards():
     with ThreadPoolExecutor(10) as executor:
         found = [x for x in executor.map(inspect,items) if x]
     with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-        f.write(f'## Public board audit · {len(found)} nonempty of {len(items)} additional candidates
-
-')
-        for row in sorted(found): f.write('    '+json.dumps(row)+'
-')
+        print(f'## Public board audit · {len(found)} nonempty of {len(items)} additional candidates',file=f)
+        print(file=f)
+        for row in sorted(found): print('    '+json.dumps(row),file=f)
 
 def collect(mode):
     if mode=='preview':
