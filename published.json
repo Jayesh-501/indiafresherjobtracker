@@ -34,5 +34,22 @@
   ],
   "count": 3,
   "message_id": 5
+ },
+ {
+  "day": "2026-12-29",
+  "slot": 8,
+  "status": "reserved",
+  "keys": [
+   "ash/rezolv/52bb9dc5-8952-418d-b9d7-ecc76c0281c2",
+   "https://jobs.ashbyhq.com/rezolv/52bb9dc5-8952-418d-b9d7-ecc76c0281c2",
+   "rezolvsde1voiceaipythonmumbai",
+   "lever/dozee/f9887683-4475-42e8-9a53-3f7bd4413442",
+   "https://jobs.lever.co/dozee/f9887683-4475-42e8-9a53-3f7bd4413442",
+   "dozeeassociatecustomersuccesshyderabad",
+   "gh/gleanwork/4766971005",
+   "https://job-boards.greenhouse.io/gleanwork/jobs/4766971005",
+   "gleancaindustrialtraineebengaluru"
+  ],
+  "count": 3
  }
 ]
