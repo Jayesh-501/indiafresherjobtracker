@@ -84,12 +84,182 @@ def trusted(url):
     except ValueError:
         return False
 
+
+# Each entry is an employer board identifier, not a keyword search.
+SOURCES['gh'] += '''
+    canonical:Canonical gitlab:GitLab elastic:Elastic remotecom:Remote
+    coinbase:Coinbase mongodb:MongoDB grafanalabs:Grafana_Labs cloudinary:Cloudinary
+    postman:Postman mixpanel:Mixpanel asana:Asana figma:Figma duolingo:Duolingo
+    airbnb:Airbnb reddit:Reddit pinterest:Pinterest dropbox:Dropbox zscaler:Zscaler
+    sentinelone:SentinelOne datadog:Datadog newrelic:New_Relic fivetran:Fivetran
+    dbtlabsinc:dbt_Labs cockroachlabs:Cockroach_Labs couchbase:Couchbase
+    clickhouse:ClickHouse yugabyte:Yugabyte digitalocean:DigitalOcean
+    akamai:Akamai purestorage:Pure_Storage nutanix:Nutanix zoominfo:ZoomInfo
+    adyen:Adyen affirm:Affirm brex:Brex sofi:SoFi chime:Chime
+    interactivebrokers:Interactive_Brokers arcesium:Arcesium towerresearchcapital:Tower_Research_Capital
+    imc:IMC optiver:Optiver flowtraders:Flow_Traders klarna:Klarna
+    thoughtworks:Thoughtworks publicissapient:Publicis_Sapient oliver:OLIVER
+    highradius:HighRadius chargebee:Chargebee clevertap:CleverTap moengage:MoEngage
+    sproutgeneral:Sprout_Social browserstack:BrowserStack hackerone:HackerOne
+    hackerrank:HackerRank coursera:Coursera udemy:Udemy discord:Discord
+    duffel:Duffel tripadvisor:Tripadvisor deliveroo:Deliveroo lyft:Lyft
+    wayfair:Wayfair workato:Workato kyndryl:Kyndryl innovaccer:Innovaccer
+    collectivehealth:Collective_Health springhealth:Spring_Health
+'''.split()
+SOURCES['lever'] += '''
+    binance:Binance kraken:Kraken plaid:Plaid rackspace:Rackspace
+    vimeo:Vimeo cognite:Cognite walkme:WalkMe
+    coupa:Coupa blackline:BlackLine highspot:Highspot mimik:Mimik
+    dunnhumby:dunnhumby nielsen:Nielsen nium:Nium dream11:Dream_Sports
+    slice:Slice jar:Jar inshorts:Inshorts quizizz:Quizizz
+    welocalize:Welocalize appen:Appen telusinternational:TELUS_International
+    veeva:Veeva iherb:iHerb qventus:Qventus
+'''.split()
+SOURCES['ash'] += '''
+    deel:Deel zapier:Zapier linear:Linear replit:Replit supabase:Supabase
+    vercel:Vercel openai:OpenAI elevenlabs:ElevenLabs cohere:Cohere
+    perplexity:Perplexity cursor:Cursor ramp:Ramp mercury:Mercury
+    posthog:PostHog sentry:Sentry ashby:Ashby docker:Docker
+    gitbook:GitBook sourcegraph:Sourcegraph langchain:LangChain
+    composio:Composio browserbase:Browserbase sarvam:Sarvam_AI
+    mercor:Mercor quora:Quora revenuecat:RevenueCat
+'''.split()
+SOURCES['sr'] = '''
+    BoschGroup:Bosch Visa:Visa WesternDigital:Western_Digital
+    ServiceNow:ServiceNow Eurofins:Eurofins SGS:SGS NielsenIQ:NIQ
+    Experian:Experian WNSGlobalServices:WNS Sutherland:Sutherland
+    PublicisGroupe:Publicis_Groupe Capgemini:Capgemini SopraSteria:Sopra_Steria
+    NatixisInIndia:Natixis FIS:FIS SyngentaGroup:Syngenta
+    AccorHotel:Accor Ubisoft:Ubisoft PaloAltoNetworks:Palo_Alto_Networks
+    TechnicolorGroup:Technicolor_Group IKEA:IKEA Ramboll:Ramboll
+    TurnerTownsend:Turner_and_Townsend AECOM:AECOM Continental:Continental
+    HitachiSolutions:Hitachi_Solutions Freshworks:Freshworks
+'''.split()
+PORTALS = {
+    'Deloitte':'https://southasiacareers.deloitte.com/go/Deloitte-India/718244/',
+    'EY':'https://careers.ey.com/search/?q=analyst&locationsearch=India',
+    'SAP':'https://jobs.sap.com/search/?q=associate&locationsearch=India',
+    'Capgemini':'https://careers.capgemini.com/search/?q=analyst&locationsearch=India',
+    'Infosys':'https://career.infosys.com/',
+}
+SOURCES['portal'] = [name+':'+name for name in PORTALS]
+ALLOWED += ('jobs.smartrecruiters.com', 'careers.smartrecruiters.com', 'canonical.com',
+            'gitlab.com','grafana.com','mongodb.com','remote.com','elastic.co','coinbase.com',
+            'datadoghq.com','airbnb.com','careers.infosys.com') + tuple(urlsplit(u).hostname for u in PORTALS.values())
+CITIES += r'|Mangalore|Mangaluru|Mysore|Thiruvananthapuram|Cochin|Bhubaneshwar|Gandhinagar|Nashik|Raipur|Surat|Lucknow|Patna|Bhopal|Faridabad|Ghaziabad|Kozhikode|Vijayawada|Guwahati|Karnataka|Maharashtra|Telangana|Tamil Nadu|Kerala|Uttar Pradesh|West Bengal|Haryana|Andhra Pradesh|Gujarat|Rajasthan|Madhya Pradesh|Odisha'
+WORLD = r'\b(?:worldwide|world[- ]wide|anywhere in the world|global remote|remote globally|remote anywhere|anywhere globally)\b'
+
+def region(loc, title, desc):
+    loc = plain(loc)
+    if has(r'\b(?:excluding|except|outside|not available in|not open to|cannot hire in)\s+(?:candidates in )?India\b',loc+' '+desc):
+        return ''
+    if has(r'\b('+CITIES+r')\b',loc):
+        return loc
+    if not has(r'\bremote\b|work from (?:home|anywhere)|worldwide',loc+' '+title):
+        return ''
+    if has(r'\b(?:USA?|UK|United States|United Kingdom|Canada|Europe|EMEA|LATAM|Americas|EU|Australia|only|excluding|except|outside)\b',loc):
+        return ''
+    if has(r'(?:must|need to|required to|only|restricted to|limited to).{0,40}(?:reside|based|located|authorized to work|right to work|work authori[sz]ation|residents|citizens)|(?:US|UK|Europe|EU|Canada|USA|Australia|United States|EMEA)[ -]only|(?:excluding|except|outside of) India',desc):
+        return ''
+    if has(r'\b(?:APAC|Asia|Africa|Latin America|North America|South America|Germany|France|Brazil|Japan|Singapore|Philippines)\b',loc):
+        return ''
+    if has(WORLD,loc) or re.fullmatch(r'(?:remote[ ,/()-]*)?(?:anywhere|global)(?:[ ,/()-]*remote)?',loc,re.I):
+        return 'Remote · Worldwide'
+    if re.fullmatch(r'remote(?: \(remote\))?',loc,re.I) and has(r'\b(?:work from anywhere in the world|open to candidates worldwide|hiring worldwide)\b',desc):
+        return 'Remote · Worldwide'
+    return ''
+
+from urllib.parse import urljoin
+from urllib.robotparser import RobotFileParser
+
+def public_get(url, **kwargs):
+    r = requests.get(url,timeout=(4,9),allow_redirects=False,**kwargs)
+    if r.status_code != 200:
+        raise ValueError('HTTP '+str(r.status_code))
+    return r
+
+def portal_rows(label):
+    start = PORTALS[label]
+    origin = 'https://'+urlsplit(start).hostname
+    rules = RobotFileParser()
+    robots = requests.get(origin+'/robots.txt',timeout=(4,8),allow_redirects=False)
+    if robots.status_code not in (200,404):
+        raise ValueError('robots unavailable')
+    rules.parse(robots.text.splitlines() if robots.ok else [])
+    def permitted(u):
+        return u.startswith(origin+'/') and rules.can_fetch('*',u)
+    if not permitted(start):
+        raise ValueError('listing restricted')
+    if (rules.crawl_delay('*') or 0)>8:
+        raise ValueError('listing restricted by delay')
+    page = public_get(start).text
+    links = {}
+    for href, title in re.findall(r'''<a\b[^>]*?href=["']([^"']+)["'][^>]*>(.*?)</a>''',page,re.I|re.S):
+        url = urljoin(start,html.unescape(href))
+        if has(r'/(?:job|jobdetails|jobs/description)/',url) and plain(title) and permitted(url):
+            links[url] = plain(title)
+    if not links:
+        raise ValueError('no public role links')
+    rows = []
+    checked = 0
+    for url,title in links.items():
+        if has(SENIOR,title) or not has(ENTRY+'|analyst|associate|executive|consultant|engineer|developer|coder|support',title):
+            continue
+        if checked >= 6:
+            break
+        checked += 1
+        time.sleep(max(1,rules.crawl_delay('*') or 0))
+        try:
+            doc = public_get(url).text
+        except (ValueError,requests.RequestException):
+            continue
+        text = plain(re.sub(r'<(script|style)\b.*?</\1>',' ',doc,flags=re.S|re.I))
+        loc = re.search(r'Location\s*:\s*(.{1,85}?)(?:\s+(?:Company|Designation|Requisition|Job ID|Job description)\s*:|,\s*IN\b)',text,re.I)
+        city = 'Worldwide' if 'Worldwide' in loc else has(r'\b('+CITIES+r')\b',loc[1] if loc else title)
+        if not city:
+            continue
+        date = re.search(r'"datePosted"\s*:\s*"([^"]+)"',doc)
+        rows.append(('portal/'+label+'/'+urlsplit(url).path.strip('/').split('/')[-1],label,title,city[0],url,text,date[1] if date else None))
+    return rows,len(links)
+
+def smart_rows(slug):
+    api = 'https://api.smartrecruiters.com/v1/companies/'+slug+'/postings'
+    jobs = public_get(api,params={'country':'in','limit':50}).json()['content']
+    rows = []
+    checked = 0
+    for j in jobs:
+        place = j.get('location') or {}
+        title = plain(j['name'])
+        if str(place.get('country')).lower()!='in' or has(SENIOR,title):
+            continue
+        if checked>=5:
+            break
+        checked += 1
+        jid = str(j['id'])
+        if not re.fullmatch(r'[a-zA-Z0-9-]+',jid):
+            continue
+        try:
+            d = public_get(api+'/'+jid).json()
+            parts = d['jobAd']['sections']
+            desc = plain(' '.join((parts.get(k) or {}).get('text') or '' for k in ('jobDescription','qualifications','additionalInformation')))
+            url = d.get('postingUrl') or ''
+            if not trusted(url):
+                continue
+            loc = (place.get('city') or '')+', India'+(' (Remote)' if place.get('remote') else '')
+            rows.append(('sr/'+slug+'/'+jid,plain(d['company']['name']),title,loc,url,desc,j.get('releasedDate')))
+        except (requests.RequestException,ValueError,KeyError,TypeError,AttributeError):
+            continue
+    return rows,len(jobs)
+
 def read_board(item):
     kind, spec = item
     slug, label = spec.split(':')
     key = kind + '/' + slug
     rows = []
     try:
+        if kind in ('sr','portal'):
+            rows,count = smart_rows(slug) if kind=='sr' else portal_rows(label)
+            return key,rows,count,''
         res = requests.get(ENDPOINT[kind].format(slug),timeout=(5,20))
         res.raise_for_status()
         body = res.json()
@@ -107,17 +277,21 @@ def read_board(item):
                 desc = ' '.join([j.get('descriptionPlain') or '']+[x['content'] for x in j.get('lists',[])])
                 if j.get('workplaceType') == 'remote':
                     loc += ' (Remote)'
-            if not has(r'\b('+CITIES+r')\b',loc or ''):
+            loc = region(loc,j.get('title') or j.get('text') or '',plain(desc) if has(r'remote|worldwide|anywhere',loc or '') else '')
+            if not loc:
                 continue
             rows.append((key+'/'+str(j['id']),label.replace('_',' '),plain(j.get('title') or j.get('text')),plain(loc),url,plain(desc),j.get('first_published') or j.get('publishedAt') or j.get('createdAt')))
         count = len(body if kind=='lever' else body['jobs'])
         return key, rows, count, ''
     except (requests.RequestException,KeyError,ValueError,TypeError,AttributeError) as e:
+        if kind in ('sr','portal') and isinstance(e,ValueError) and str(e).startswith(('HTTP ','no public','listing restricted','robots unavailable')):
+            return key,[],0,str(e)[:35]
         return key, [], 0, str(getattr(getattr(e,'response',None),'status_code',None) or type(e).__name__)
 
 def classify(row):
     ident, company, title, loc, url, desc, stamp = row
-    if not has(r'\b('+CITIES+r')\b',loc):
+    loc = region(loc,title,desc)
+    if not loc:
         return 'outside India'
     if not trusted(url) or not title or not desc or len(title)>125:
         return 'missing details or unsupported URL'
@@ -145,7 +319,7 @@ def classify(row):
     if has(r'non[- ]voice',title):
         group = 'NonVoice'
     if remote:
-        group = 'InternationalRemote' if shift else 'RemoteIndia'
+        group = 'InternationalRemote' if shift or city=='Worldwide' else 'RemoteIndia'
     if remote and not has(r'\bindia\b',loc) and has(r'\b(USA|UK|United States|Europe)\b',loc):
         return 'ambiguous region'
     domain = ''
@@ -224,7 +398,7 @@ def persist(state):
 
 def dispatch(batch, state, slot):
     # Reserve before sending. On an ambiguous timeout, require review instead of re-posting.
-    record = dict(day=DAY,slot=slot,status='reserved',keys=[k for j in batch for k in keys(j)],count=len(batch))
+    record = dict(day=DAY,slot=slot,at=int(time.time()),status='reserved',keys=[k for j in batch for k in keys(j)],count=len(batch))
     state.append(record)
     persist(state)
     result = tg('sendMessage',chat_id=CHANNEL,text=message(batch),parse_mode='HTML',
@@ -236,9 +410,38 @@ def dispatch(batch, state, slot):
 def message(batch):
     return '\n\n'.join(render(j) for j in batch)+'\n\nCheck eligibility before applying. Never pay a recruitment fee.\n'+CHANNEL
 
+
+def plan_batches(valid, today, now):
+    # Raise the cumulative target throughout the day. Recover at most two missed batches.
+    minutes = (now.hour-8)*60+now.minute
+    slot = minutes//90
+    if not 0<=slot<9 or any(r['slot']==slot for r in today):
+        return []
+    if any(r.get('at') and now.timestamp()-r['at'] < 1800 for r in today):
+        return []
+    remaining = min(15, min(30,5+slot*3)-sum(r['count'] for r in today))
+    queue = list(valid)
+    batches = []
+    while remaining>0 and queue and len(batches)<3:
+        batch = []
+        for unique in (True,False):
+            for j in queue[:]:
+                if len(batch)>=min(5,remaining):
+                    break
+                if any(x['company']==j['company'] or (unique and x['city']==j['city']) for x in batch):
+                    continue
+                if len(message(batch+[j]))<3600:
+                    batch.append(j)
+                    queue.remove(j)
+        if not batch:
+            break
+        batches.append(batch)
+        remaining -= len(batch)
+    return batches
+
 def collect(mode):
     boards = [(k,b) for k,v in SOURCES.items() for b in v]
-    results = list(ThreadPoolExecutor(5).map(read_board,boards))
+    results = list(ThreadPoolExecutor(8).map(read_board,boards))
     state = json.loads(Path('published.json').read_text()) if Path('published.json').exists() else []
     if any(r['status']=='reserved' for r in state):
         print('::warning::Review pending publication in published.json before retrying it.')
@@ -262,32 +465,30 @@ def collect(mode):
                 seen.update(keys(j))
                 pool.append(j)
     pool.sort(key=lambda j:(j['date'],j['score']),reverse=True)
-    sample = pool[:60]
+    sample = pool[:80]
     valid = [j for j,v in zip(sample,ThreadPoolExecutor(4).map(valid_link,sample)) if v]
     rejected['link not confirmed']=len(sample)-len(valid)
     hour = NOW.hour
     slot = (hour-8)*60+NOW.minute
     slot = slot//90
-    ready = 0<=slot<9 and not any(r['slot']==slot for r in today)
     preferred = ['Graduate','IT','Analytics','Operations','Finance','MedicalCoding','HR','RemoteIndia','InternationalRemote'][slot%9]
     def ranking(j):
         years = re.match(r'\d+',j['exp'])
         minimum = int(years[0]) if years else 0
         return (minimum>1, j['group']!=preferred, minimum)
     valid.sort(key=ranking)
-    batch = []
-    for j in valid:
-        if len(batch)>=3:
-            break
-        if any(x['company']==j['company'] or x['city']==j['city'] for x in batch):
-            continue
-        if len(message(batch+[j]))<3600:
-            batch.append(j)
+    # Give remote and healthcare roles a place in a mixed batch when available.
+    picks = [next((j for j in valid if j['group']==g),None) for g in ('InternationalRemote','RemoteIndia','MedicalCoding')]
+    valid = [j for j in picks if j] + [j for j in valid if j not in picks]
+    batches = plan_batches(valid,today,NOW)
+    batch = batches[0] if batches else valid[:5]
     summary = [f'## {DAY} · {mode} · India job tracker',
         f'{len(results)-len(failed)} boards responding / {len(results)} attempted',
         f'{sum(x[2] for x in results)} jobs scanned · {sum(len(x[1]) for x in results)} India location hits',
         f'{len(pool)} eligible before link checks · {len(valid)} links verified in first {len(sample)}',
         f'{sum(r["count"] for r in today if r["status"]=="published")} published today before this run',
+        f'Planned for this window · {sum(map(len,batches))} jobs in {len(batches)} messages · daily cap 30',
+        'Verified by category · '+str(dict(collections.Counter(j['group'] for j in valid))),
         'Skipped · '+str(dict(rejected)), 'Unavailable · '+', '.join(failed), 'India by board · '+', '.join(counts), 'Unconfirmed links · '+', '.join(j['id'] for j in sample if j not in valid)]
     for j in valid:
         summary.append('- '+html.escape(j['company']+' | '+j['title']+' | '+j['city']+' | '+j['exp']+' | '+str(j['score']))+' '+j['url'])
@@ -301,14 +502,19 @@ def collect(mode):
         raise SystemExit('All sources empty or unavailable')
     if batch:
         print('Preview',message(batch))
-    if mode=='live' and ready and batch:
+    if mode=='live' and batches:
         check()
-        dispatch(batch,state,slot)
-        post = 'https://t.me/'+CHANNEL[1:]+'/'+str(state[-1]['message_id'])
-        print('Published',len(batch),'jobs',post)
-        if 'GITHUB_STEP_SUMMARY' in os.environ:
-            with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
-                f.write(f'\n\n[Published {len(batch)} jobs]({post})\n')
+        for index,batch in enumerate(batches):
+            if index:
+                time.sleep(60)
+            if dt.datetime.now(IST).time()>=dt.time(21,30):
+                break
+            dispatch(batch,state,slot)
+            post = 'https://t.me/'+CHANNEL[1:]+'/'+str(state[-1]['message_id'])
+            print('Published',len(batch),'jobs',post)
+            if 'GITHUB_STEP_SUMMARY' in os.environ:
+                with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+                    f.write(f'\n\n[Published {len(batch)} jobs]({post})\n')
     else:
         print('No publication · preview, quiet hours, occupied slot or no new matches')
 
@@ -320,6 +526,16 @@ def selftest():
     assert sample('Medical Coder')['group']=='MedicalCoding'
     assert sample(loc='Remote India',desc='UK shift. 1 year of experience')['group']=='InternationalRemote'
     assert isinstance(sample(loc='US Remote'),str)
+    assert sample(loc='Remote Worldwide')['group']=='InternationalRemote'
+    assert isinstance(sample(loc='Remote Europe'),str)
+    assert isinstance(sample(loc='Remote Worldwide',desc='US only. 1 year of experience'),str)
+    assert isinstance(sample(loc='Remote'),str)
+    test_jobs = [dict(sample(),company=str(i)) for i in range(40)]
+    at = NOW.replace(hour=20,minute=15)
+    assert list(map(len,plan_batches(test_jobs,[],at)))==[5,5,5]
+    assert not plan_batches(test_jobs,[],at.replace(hour=6))
+    assert not plan_batches(test_jobs,[dict(slot=8,count=5)],at)
+    assert len(plan_batches(test_jobs,[dict(slot=4,count=29)],at)[0])==1
     assert isinstance(sample('Senior Analyst'),str)
     assert isinstance(sample('Team Leader'),str)
     assert isinstance(sample('Payments - DGM - Delhi'),str)
