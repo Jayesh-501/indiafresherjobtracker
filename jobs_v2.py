@@ -443,7 +443,196 @@ def plan_batches(valid, today, now):
         remaining -= len(batch)
     return batches
 
+
+# One-off preview only. Read public listings, never submit applications or send messages.
+CANDIDATES = {"gh":"airtable algolia amplitude anthropic appian atlassian bigcommerce block blockxyz box braze canva carta checkr cloudbees cloudera confluent contentful coreweave cribl crowdstrike customerio dbt databricksindia datarobot deepmind docusign doordash dropboxjobs druva duolingo edx elasticsearch epicgames etsy everbridge expediagroup fastly fidelity flex flywire freshworks front gemini github globallogic grammarly groupon grubhub guidewire gusto harness hashicorp hellofresh hubspot hyland icertis instacart intercom jamcity janeapp jfrog justworks klaviyo lattice launchdarkly lendingclub lightspeed linkedin logitech lucid lyrahealth mapbox marqeta masterclass mattermost medium miro mondaycom mozilla natera netskope nvidia okcoin okx opentable opendoor optum outbrain outreach pagerduty palantir patreon paypal peloton pipe pipedrive plaid playstation postmanlabs qualtrics quora rapid7 redditjobs remitly ripple robinhood roblox roku samsara scaleai segment servicenow shopify singleops slack snap snyk snowflake soundcloud splunk squarespace stackadapt stackoverflow starburst strava sumologic surveymonkey symphony synopsys taboola tanium teladochealth thetradedesk tiktok toast unity upstart upwork vimeo visa walmart webflow wework wise wix workday zendesk zoom zeta zillow zocdoc zomato zynga dream11 swiggy cred flipkart indmoney payu pinelabs policybazaar phonepe phonepeprivate freshdesk jupiter moneyview meesho lalamove log9 rippling slice smallcase stockx urbancompany zerodha zepto quintiles ikshealth truecaller postmaninc chargebeeinc genpact wipro accenture kpmg deloitte tcs infosys hcltech turing persisting globant thoughtworksinc bharatpe blackrock goldmansachs fidelityinvestments hsbc citibank standardchartered dbsbank barclays deutschebank morningstar factset wellsfargo statestreet janestreet hudsonrivertrading akunacapital virtufinancial drw jumptrading point72 millennium worldquantresearch arista aristanetworks appliedintuition alloy asapp avride axon blend bloomreach branch browsersstack calendly careem carwow catonetworks chegg circle cloudkitchens cloudsmith codecov codility coindcx coinswitch commercetools continuumglobal coralogix courseracareers cprime crunchtime dlocal dunnhumby edelman egnyte endemic epam eventbrite exabeam extrahop fenix financialtimes freshprints fundingsocieties gojek gofundme gopuff grab greyorange hellosign hims hers hologic hpe indeed infoblox inflection intercontinentalexchange ironclad jamf jobber jumio kafka kayak keyfactor lendi lime livenation looptalent magiceden makemytrip manta medidata medpace miq mulesoft n26 navan netlify nextdoor nice niantic noom notional nutrafol ola olaelectric omadahealth onetrust opendoorcareers oscar oscarhealth palta pax8 paypaljobs payoneer pepsico personio planet pmi purespectrum qualys quantumscape questrade rakuten redpanda refinitiv relativity relx revolut ria ringcentral rocketmortgage rubrikinc salesforce samsung scale servicetitan shipbob shiprocket singular slalom smartbear softwareone solarwinds sony sophos spacex sprintox square striim suse swiggyinstamart tempustech theforkthoughtspot thoughtspot timescale tradeshift tripactions trivago tusimple uber udacity uniphore universalmusic vanta venafi veritone vertafore viator vikingglobal vistaprint voxmedia warnerbros webengage xero yext yotpo zeno zenoti ziprecruiter zoho","lever":"spotify netflix atlassian palantir plaidjobs zeta dreamgamestudios dream11careers dreamsports coindcx coinswitch zomato razorpay swiggy cred myntra flipkart urbancompany payu phonepe groww sliceit jupitermoney indmoney clevertap chargebee moengage postman browserstack eightfold deloitte infosys tcs accenture wipro hcltech thoughtworks globant applovin avantstay balbix bausch benchling bluevine brightchamps canva clari cloudflare confluent coursera crypto csg cvent dataiku datarobot deliveroo delphix digitalocean dnb dreamgames dunzo elastic epam eventbrite exotel farfetch finastra fiserv flohealth freshworks geotab gitlab globallogic grafana greenlight guidewire happay harness hasura haptik impact incorta innovaccer instabase intuit ischool itechart jumio kerv koinworks leapsome lime logitech lucidhq lyft matchgroup mattermost medallia medpace medrio mindtickle mixpanel mobilityware monetizemore montecarlo mphasis netomi newfold nirvanahq nvidia ola opentable opswat oracle outreach paperlessparts payoneer paypay peopleai perplexity pionex postdot procore qualtrics quantummetric quora rapid7 recurly redhat remofirst revolut rippling roblox rocketlab salesforce samsara scaleai sezzle shieldai shopify skyscanner smartbear snap softwareone sourcegraph sprinto stackadapt strava sunrise tableau take2 techmahindra telus thoughtspot tide tinder toptal truelayer turing udacity udemy uniphore uplift upstox usertesting veevasystems vimeo visa webflow wework wise xero zendesk zepto zerodha zscaler zynga","ash":"airbyte airwallex anthropic apartments argilla astral attitude automattic beeper betterup bolt browserstack calendly canva chargebee clerk clay cloudflare codeium coinbase copyai customerio datadog daytona deelinc descript devrev discord doordash drata duna e2b elevenlabs emera emergent env0 exa fal fathom firecrawl flyio formance framer functionhealth gamma gitlab gitpod glean gocardless gohighlevel grafana groq hasura hedra hex hightouch hubspot huggingface incidentio intercom jellyfish juniper kalshi krea kraken lattice lemlist livekit lovable magic manta modal monzo notionlabs nowports notdiamond opal openrouter openzeppelin ordinate plain planetscale polar primer prisma productboard railway raycast remote render resend retellai rippling robinhood runway sanity scale scaleai semgrep shopify slack smithery sourcegraph spacelift sprinto stackblitz stripe superhuman synthesia tella temporal together toptal turing typesense uniswap unstructured upwork vanta vector veed voiceflow warp webflow weightsandbiases windsurf wise workos zapier zenbusiness zeta zerodha zepto zerohash zora","sr":"Infosys InfosysLimited Wipro TCS Accenture Cognizant HCLTechnologies TechMahindra Genpact Deloitte KPMG PwC McKinseyCompany Capco Thoughtworks NTTDATA DXCTechnology IBM Oracle Microsoft Amazon HSBC Barclays Citi DeutscheBank StandardChartered UBS BlackRock BNPParibas NatWestGroup Mastercard AmericanExpress PayPal Wise Revolut Stripe Adyen PayU Worldline FISGlobal FidelityInternational StateStreet MUFG BankOfAmerica SocieteGenerale Optum IQVIA ICON ThermoFisherScientific DrReddysLaboratories Cipla Sanofi Novartis Roche GSK Bayer Merck MSD Medtronic Philips GEHealthCare SiemensHealthineers Intuitive AbbVie Fortrea Parexel R1RCM OmegaHealthcare WNS WNSGlobalServicesPrivateLimited Concentrix Teleperformance TTEC EXL Capita NECSoftwareSolutions NCSGroup Version1 Devoteam Endava Nagarro EPAMSystems Virtusa GlobalLogic LTI IntellectDesignArena PersistentSystems SopraSteriaIndia BoschGlobalSoftwareTechnologies Siemens ABB SchneiderElectric Honeywell Eaton Emerson Caterpillar Airbus Boeing RollsRoyce MercedesBenz BMWGroup VolvoGroup TataMotors Mahindra Valeo Forvia MagnaInternational ZFGroup Vestas Alstom Hitachi HitachiEnergy KONE AtlasCopco JohnsonControls Danfoss DeltaElectronics SamsungElectronics Sony Intel AMD Qualcomm Broadcom MicronTechnology NVIDIA AnalogDevices NXP RenesasElectronics AppliedMaterials ASML LamResearch SeagateTechnology HewlettPackardEnterprise DellTechnologies Lenovo NetApp Cisco AristaNetworks JuniperNetworks Ericsson Nokia MotorolaSolutions Vodafone VodafoneIdea Jio Airtel OrangeBusinessServices AkamaiTechnologies Cloudflare Zscaler Fortinet CyberArk CheckPointSoftwareTechnologies Rubrik Salesforce Snowflake Atlassian Zoho SAP Workday DocuSign LinkedIn Dropbox Slack Twitter Canva Adobe Autodesk Intuit Informatica Genesys Dynatrace QAD IFS Infor Avaloq Temenos Finastra SSCTechnologies Broadridge Morningstar FactSet SPGlobal Moody DeloitteUSI Aon MarshMcLennan WillisTowersWatson Gallagher SwissRe AXA Allianz ZurichInsuranceGroup Walmart Target AmazonIndia Flipkart Myntra Meesho Tesco TescoBengaluru METROGlobalSolutionCenter HMerchants IKEAGroup Decathlon Nike Adidas Puma Unilever Nestle PepsiCo CocaCola MondelezInternational KraftHeinz ABInBev Diageo RedBull Cargill ADM LouisDreyfusCompany BASF Dow Henkel AveryDennison SaintGobain Sika ColgatePalmolive ProcterGamble DHL FedEx UPS Expeditors Maersk DPWorld KuehneNagel CMA Flexport Uber Grab DeliveryHero foodpanda Zomato Swiggy Bookingcom Agoda Tripadvisor ExpediaGroup Amadeus Sabre MarriottInternational Hilton Hyatt RadissonHotelGroup IHG Accor MinorInternational AirAsia Emirates QatarAirways Indigo PublicisSapient Dentsu Ogilvy WPP Ipsos GfK Nielsen Kantar InformaGroup ThomsonReuters Elsevier SpringerNature Pearson McGrawHill Coursera Udemy UpGrad Byjus Unacademy BYJUS UbisoftIndia ElectronicArts Gameloft PlayStation RockstarGames Sportradar Entain Evolution Playtech BetssonGroup JLL CBRE Colliers Arcadis AtkinsRealis Jacobs WSP AECOM2 MottMacDonald EgisGroup Assystem AFRY Veolia WoodMackenzie SiaPartners RolandBerger Kearney BainCompany Guidehouse ZSAssociates PAConsulting ProcoreTechnologies Square Block CashApp SmartRecruiters BambooHR RobertBoschGroup EurofinsScientific"}
+
+def audit_public_boards():
+    from threading import Lock
+    locks = {k:Lock() for k in CANDIDATES}
+    def inspect(item):
+        kind,slug = item
+        try:
+            with locks[kind]:
+                time.sleep(0.38)
+            if kind=='sr':
+                api = 'https://api.smartrecruiters.com/v1/companies/'+slug+'/postings'
+                data = public_get(api,params={'country':'in','limit':10}).json()['content']
+                if not data: return
+                name = data[0]['company']['name']
+                if not any(str(x['location'].get('country')).lower()=='in' for x in data): return
+            else:
+                api = ENDPOINT[kind].format(slug).split('?')[0] if kind=='gh' else ENDPOINT[kind].format(slug)
+                payload = public_get(api).json()
+                data = payload if kind=='lever' else payload['jobs']
+                if not data: return
+                field = {'gh':'absolute_url','lever':'hostedUrl','ash':'jobUrl'}[kind]
+                if not any(trusted(x.get(field,'')) and (x.get('title') or x.get('text')) for x in data): return
+                if kind=='gh':
+                    name = public_get(api[:-5]).json()['name']
+                else:
+                    host = 'jobs.lever.co' if kind=='lever' else 'jobs.ashbyhq.com'
+                    site = public_get('https://'+host+'/'+slug).text
+                    title = re.search(r'<title[^>]*>(.*?)</title>',site,re.I|re.S)
+                    name = plain(title[1]) if title else slug
+                    name = re.sub(r'^(?:Jobs at |Careers at )|(?: Jobs| Careers| - Job Board| - Open Positions)
+    boards = [(k,b) for k,v in SOURCES.items() for b in v]
+    results = list(ThreadPoolExecutor(8).map(read_board,boards))
+    state = json.loads(Path('published.json').read_text()) if Path('published.json').exists() else []
+    if any(r['status']=='reserved' for r in state):
+        print('::warning::Review pending publication in published.json before retrying it.')
+    seen = {key for r in state for key in r['keys']}
+    legacy = json.loads(Path('seen_jobs.json').read_text() or '[]') if Path('seen_jobs.json').exists() else []
+    today = [r for r in state if r['day']==DAY]
+    pool, rejected, failed = [], collections.Counter(), []
+    counts = []
+    for board,rows,n,error in results:
+        if error:
+            failed.append(board+' '+error)
+        else:
+            counts.append(board+'='+str(len(rows)))
+        for row in rows:
+            j = classify(row)
+            if isinstance(j,str):
+                rejected[j]+=1
+            elif set(keys(j)) & seen or 'gh_'+j['id'].split('/')[-1] in legacy:
+                rejected['already seen']+=1
+            else:
+                seen.update(keys(j))
+                pool.append(j)
+    pool.sort(key=lambda j:(j['date'],j['score']),reverse=True)
+    sample = pool[:80]
+    valid = [j for j,v in zip(sample,ThreadPoolExecutor(4).map(valid_link,sample)) if v]
+    rejected['link not confirmed']=len(sample)-len(valid)
+    hour = NOW.hour
+    slot = (hour-8)*60+NOW.minute
+    slot = slot//90
+    preferred = ['Graduate','IT','Analytics','Operations','Finance','MedicalCoding','HR','RemoteIndia','InternationalRemote'][slot%9]
+    def ranking(j):
+        years = re.match(r'\d+',j['exp'])
+        minimum = int(years[0]) if years else 0
+        return (minimum>1, j['group']!=preferred, minimum)
+    valid.sort(key=ranking)
+    # Give remote and healthcare roles a place in a mixed batch when available.
+    picks = [next((j for j in valid if j['group']==g),None) for g in ('InternationalRemote','RemoteIndia','MedicalCoding')]
+    valid = [j for j in picks if j] + [j for j in valid if j not in picks]
+    batches = plan_batches(valid,today,NOW)
+    preview = plan_batches(valid,[],NOW.replace(hour=8,minute=15))
+    batch = batches[0] if batches else (preview[0] if preview else [])
+    summary = [f'## {DAY} · {mode} · India job tracker',
+        f'{len(results)-len(failed)} boards responding / {len(results)} attempted',
+        f'{sum(x[2] for x in results)} jobs scanned · {sum(len(x[1]) for x in results)} India or worldwide candidates',
+        f'{len(pool)} eligible before link checks · {len(valid)} links verified in first {len(sample)}',
+        f'{sum(r["count"] for r in today if r["status"]=="published")} published today before this run',
+        f'Planned for this window · {sum(map(len,batches))} jobs in {len(batches)} messages · daily cap 30',
+        f'{sum(1 for j in valid if j["city"]=="Worldwide")} worldwide remote · {sum(1 for j in valid if j["mode"]=="Remote" and j["city"]!="Worldwide")} remote with Indian location',
+        'Verified by category · '+str(dict(collections.Counter(j['group'] for j in valid))),
+        'Skipped · '+str(dict(rejected)), 'Unavailable · '+', '.join(failed), 'India by board · '+', '.join(counts), 'Unconfirmed links · '+', '.join(j['id'] for j in sample if j not in valid)]
+    for j in valid:
+        summary.append('- '+html.escape(j['company']+' | '+j['title']+' | '+j['city']+' | '+j['exp']+' | '+str(j['score']))+' '+j['url'])
+    if batch:
+        summary.extend(['### Scheduled batch' if batches else '### Example selection only (no delivery due)', ' • '.join(html.escape(j['company']+' — '+j['title']+' ('+j['city']+')') for j in batch)])
+    print('\n'.join(summary))
+    if 'GITHUB_STEP_SUMMARY' in os.environ:
+        with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+            f.write('\n\n'.join(summary)+'\n')
+    if not any(x[2] for x in results):
+        raise SystemExit('All sources empty or unavailable')
+    if batch:
+        print('Preview',message(batch))
+    if mode=='live' and batches:
+        check()
+        for index,batch in enumerate(batches):
+            if index:
+                time.sleep(60)
+            if dt.datetime.now(IST).time()>=dt.time(21,30):
+                break
+            dispatch(batch,state,slot)
+            post = 'https://t.me/'+CHANNEL[1:]+'/'+str(state[-1]['message_id'])
+            print('Published',len(batch),'jobs',post)
+            if 'GITHUB_STEP_SUMMARY' in os.environ:
+                with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+                    f.write(f'\n\n[Published {len(batch)} jobs]({post})\n')
+    else:
+        print('No publication · preview, quiet hours, occupied slot or no new matches')
+
+def selftest():
+    def sample(title='Analyst',loc='Pune',desc='BCA with 0-2 years of experience with SQL'):
+        return classify(('test/1','Sample',title,loc,'https://jobs.lever.co/demo/1',desc,DAY+'T00:00:00+05:30'))
+    assert isinstance(sample(),dict)
+    assert sample(loc='Bangalore')['city']=='Bengaluru'
+    assert sample('Medical Coder')['group']=='MedicalCoding'
+    assert sample(loc='Remote India',desc='UK shift. 1 year of experience')['group']=='InternationalRemote'
+    assert isinstance(sample(loc='US Remote'),str)
+    assert sample(loc='Remote Worldwide')['group']=='InternationalRemote'
+    assert isinstance(sample(loc='Remote Europe'),str)
+    assert isinstance(sample(loc='Remote Worldwide',desc='US only. 1 year of experience'),str)
+    assert isinstance(sample(loc='Remote'),str)
+    assert isinstance(sample(loc='Remote India',desc='Canada only. 1 year of experience'),str)
+    assert isinstance(sample(loc='Remote Worldwide',desc='Except India. 1 year of experience'),str)
+    assert sample(loc='Remote',desc='Hiring worldwide. 1 year of experience')['city']=='Worldwide'
+    test_jobs = [dict(sample(),company=str(i)) for i in range(40)]
+    at = NOW.replace(hour=20,minute=15)
+    assert list(map(len,plan_batches(test_jobs,[],at)))==[5,5,5]
+    assert not plan_batches(test_jobs,[],at.replace(hour=6))
+    assert not plan_batches(test_jobs,[dict(slot=8,count=5)],at)
+    assert len(plan_batches(test_jobs,[dict(slot=4,count=29)],at)[0])==1
+    assert isinstance(sample('Senior Analyst'),str)
+    assert isinstance(sample('Team Leader'),str)
+    assert isinstance(sample('Payments - DGM - Delhi'),str)
+    assert isinstance(sample('Mid Level Developer'),str)
+    assert isinstance(sample(desc='5 years of experience'),str)
+    assert isinstance(sample('Intern',desc='Unpaid internship'),str)
+    assert isinstance(sample('Internal Systems',desc='Excel'),str)
+    assert not trusted('https://jobs.lever.co.bad.example/demo/1')
+    assert not trusted('http://localhost/1')
+    assert '&lt;' in render(sample('Analyst <Test>'))
+    assert len(set(keys(sample())+keys(sample())))==3
+    from unittest.mock import patch
+    with patch(__name__+'.tg',return_value={'message_id':123}) as api, patch(__name__+'.persist') as save:
+        state = []
+        dispatch([sample()],state,0)
+        api.assert_called_once()
+        assert api.call_args.kwargs['chat_id']=='@freshersjobsindia24'
+        assert state[0]['status']=='published' and save.call_count==2
+        assert set(keys(sample())) & set(state[0]['keys'])
+        api.reset_mock()
+        save.side_effect = OSError('simulated write failure')
+        try:
+            dispatch([sample()],[],1)
+        except OSError:
+            pass
+        api.assert_not_called()
+    print('Filter, HTML, duplicate and destination checks passed')
+
+if __name__=='__main__':
+    selftest()
+    mode = sys.argv[1] if len(sys.argv)>1 else 'preview'
+    if mode=='check':
+        check()
+    elif mode in ('preview','live'):
+        collect(mode)
+    elif mode!='test':
+        raise SystemExit('Unknown command'),'',name,flags=re.I)
+                    if name.lower() in ('ashby','jobs','job board','careers','lever',''): name = slug
+            name = re.sub(r'[^a-zA-Z0-9 .&()+-]','',name).strip()[:65]
+            if name: return [kind,slug,name,len(data)]
+        except Exception:
+            return
+    tasks = {k:[(k,s) for s in v.split() if s.lower() not in {a.split(':')[0].lower() for a in SOURCES[k]}] for k,v in CANDIDATES.items()}
+    items = [a[i] for i in range(max(map(len,tasks.values()))) for a in tasks.values() if i<len(a)]
+    with ThreadPoolExecutor(10) as executor:
+        found = [x for x in executor.map(inspect,items) if x]
+    with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+        f.write(f'## Public board audit · {len(found)} nonempty of {len(items)} additional candidates
+
+')
+        for row in sorted(found): f.write('    '+json.dumps(row)+'
+')
+
 def collect(mode):
+    if mode=='preview':
+        return audit_public_boards()
     boards = [(k,b) for k,v in SOURCES.items() for b in v]
     results = list(ThreadPoolExecutor(8).map(read_board,boards))
     state = json.loads(Path('published.json').read_text()) if Path('published.json').exists() else []
