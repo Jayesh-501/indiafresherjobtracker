@@ -378,5 +378,29 @@
   ],
   "count": 5,
   "message_id": 26
+ },
+ {
+  "day": "2026-12-30",
+  "slot": 0,
+  "at": 1798598751,
+  "status": "reserved",
+  "keys": [
+   "gh/rzr/4518535009",
+   "https://job-boards.greenhouse.io/rzr/jobs/4518535009",
+   "rzrglobalcampaignspecialistnightshiftbengaluru",
+   "lever/zeta/d7608271-a46f-4783-b5a9-05737398d320",
+   "https://jobs.lever.co/zeta/d7608271-a46f-4783-b5a9-05737398d320",
+   "zetatechnicalsupportengineeriiihyderabad",
+   "lever/paytmpayments/20ae73d0-1a7c-4a8b-9919-de11dfb8b62f",
+   "https://jobs.lever.co/paytmpayments/20ae73d0-1a7c-4a8b-9919-de11dfb8b62f",
+   "paytmpaymentsserviceskamassociateoilgasmumbaimumbai",
+   "gh/ethoslife/8970115002",
+   "https://job-boards.greenhouse.io/ethoslife/jobs/8970115002",
+   "ethoscxaisystemsspecialistbengaluru",
+   "gh/smartsheet/8441492",
+   "https://job-boards.greenhouse.io/smartsheet/jobs/8441492",
+   "smartsheetscaledcsmbengaluru"
+  ],
+  "count": 5
  }
 ]
