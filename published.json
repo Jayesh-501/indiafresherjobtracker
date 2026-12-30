@@ -93,5 +93,23 @@
   ],
   "count": 2,
   "message_id": 14
+ },
+ {
+  "day": "2026-12-30",
+  "slot": 0,
+  "at": 1798598472,
+  "status": "reserved",
+  "keys": [
+   "lever/dozee/7354dbf0-2047-4718-ad21-e81ec553f468",
+   "https://jobs.lever.co/dozee/7354dbf0-2047-4718-ad21-e81ec553f468",
+   "dozeeassociatecustomersuccesskerala",
+   "lever/dozee/22e85900-b594-4969-accb-9df346b40b71",
+   "https://jobs.lever.co/dozee/22e85900-b594-4969-accb-9df346b40b71",
+   "dozeeassociatecustomersuccessgurugram",
+   "lever/dozee/f13c2794-e08e-481c-96b4-a517df768428",
+   "https://jobs.lever.co/dozee/f13c2794-e08e-481c-96b4-a517df768428",
+   "dozeeassociatecustomersuccessdelhi"
+  ],
+  "count": 3
  }
 ]
