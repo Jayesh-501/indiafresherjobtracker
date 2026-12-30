@@ -178,5 +178,29 @@
   ],
   "count": 5,
   "message_id": 18
+ },
+ {
+  "day": "2026-12-30",
+  "slot": 0,
+  "at": 1798598565,
+  "status": "reserved",
+  "keys": [
+   "gh/gleanwork/4755669005",
+   "https://job-boards.greenhouse.io/gleanwork/jobs/4755669005",
+   "gleangeneralaccountantbengaluru",
+   "sr/AccorHotel/744000169204740",
+   "https://jobs.smartrecruiters.com/AccorHotel/744000169204740-reservations-executive",
+   "accorhotelreservationsexecutivehyderabad",
+   "lever/dnb/fcd0fd29-36c4-4c0c-9fb2-8247b7419557",
+   "https://jobs.lever.co/dnb/fcd0fd29-36c4-4c0c-9fb2-8247b7419557",
+   "dunbradstreetstrategicaccountplannerr20237mumbai",
+   "sr/Assystem/744000168853869",
+   "https://jobs.smartrecruiters.com/ASSYSTEM/744000168853869-bulk-material-handling-design-engineer-designer-mechanical-",
+   "assystembulkmaterialhandlingdesignengineerdesignermechanicalchennai",
+   "sr/SyngentaGroup/744000168206245",
+   "https://jobs.smartrecruiters.com/SyngentaGroup/744000168206245-hr-services-analyst",
+   "syngentagrouphrservicesanalystpune"
+  ],
+  "count": 5
  }
 ]
