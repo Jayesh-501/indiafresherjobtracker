@@ -208,7 +208,7 @@
   "day": "2026-12-30",
   "slot": 0,
   "at": 1798598588,
-  "status": "reserved",
+  "status": "published",
   "keys": [
    "sr/Eurofins/744000167155999",
    "https://jobs.smartrecruiters.com/Eurofins/744000167155999-associate-information-security-analyst",
@@ -226,6 +226,7 @@
    "https://job-boards.greenhouse.io/twilio/jobs/8414242",
    "twiliotechnicalsupportengineer2india"
   ],
-  "count": 5
+  "count": 5,
+  "message_id": 20
  }
 ]
