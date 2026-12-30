@@ -500,5 +500,29 @@
   ],
   "count": 4,
   "message_id": 31
+ },
+ {
+  "day": "2026-12-30",
+  "slot": 4,
+  "at": 1798624397,
+  "status": "reserved",
+  "keys": [
+   "sr/AccorHotel/744000169356144",
+   "https://jobs.smartrecruiters.com/AccorHotel/744000169356144-finance-executive-ibis-navi-mumbai",
+   "accorhotelfinanceexecutiveibisnavimumbainavimumbai",
+   "sr/Entain/744000169356730",
+   "https://jobs.smartrecruiters.com/Entain/744000169356730-associate-customer-service",
+   "entainassociatecustomerservicehyderabad",
+   "gh/razorpaysoftwareprivatelimited/4766159005",
+   "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4766159005",
+   "razorpaybusinessanalystbengaluru",
+   "sr/AccorHotel/744000169359149",
+   "https://jobs.smartrecruiters.com/AccorHotel/744000169359149-security-associate",
+   "accorhotelsecurityassociatechennai",
+   "sr/AccorHotel/744000169359519",
+   "https://jobs.smartrecruiters.com/AccorHotel/744000169359519-f-b-executive",
+   "accorhotelfbexecutivepune"
+  ],
+  "count": 5
  }
 ]
