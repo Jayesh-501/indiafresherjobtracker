@@ -505,7 +505,7 @@
   "day": "2026-12-30",
   "slot": 4,
   "at": 1798624397,
-  "status": "reserved",
+  "status": "published",
   "keys": [
    "sr/AccorHotel/744000169356144",
    "https://jobs.smartrecruiters.com/AccorHotel/744000169356144-finance-executive-ibis-navi-mumbai",
@@ -523,6 +523,7 @@
    "https://jobs.smartrecruiters.com/AccorHotel/744000169359519-f-b-executive",
    "accorhotelfbexecutivepune"
   ],
-  "count": 5
+  "count": 5,
+  "message_id": 33
  }
 ]
