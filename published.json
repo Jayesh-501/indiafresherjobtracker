@@ -112,5 +112,20 @@
   ],
   "count": 3,
   "message_id": 15
+ },
+ {
+  "day": "2026-12-30",
+  "slot": 0,
+  "at": 1798598495,
+  "status": "reserved",
+  "keys": [
+   "lever/zeta/4348c6d2-1d2e-487e-ba16-ea48881de935",
+   "https://jobs.lever.co/zeta/4348c6d2-1d2e-487e-ba16-ea48881de935",
+   "zetasitereliabilityengineeriimumbai",
+   "lever/zeta/f827a249-2537-4f7f-aade-25b829fc13f2",
+   "https://jobs.lever.co/zeta/f827a249-2537-4f7f-aade-25b829fc13f2",
+   "zetasitereliabilityengineeriibengaluru"
+  ],
+  "count": 2
  }
 ]
