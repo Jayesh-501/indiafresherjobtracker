@@ -428,5 +428,29 @@
   ],
   "count": 5,
   "message_id": 28
+ },
+ {
+  "day": "2026-12-30",
+  "slot": 0,
+  "at": 1798598797,
+  "status": "reserved",
+  "keys": [
+   "lever/brillio-2/bf650bfa-58d1-42f2-b7b6-256edbd9e295",
+   "https://jobs.lever.co/brillio-2/bf650bfa-58d1-42f2-b7b6-256edbd9e295",
+   "brillioassociatedataengineerr01575048bengaluru",
+   "sr/Eurofins/744000167825409",
+   "https://jobs.smartrecruiters.com/Eurofins/744000167825409-process-executive-process-associate",
+   "eurofinsprocessexecutiveprocessassociatebengaluru",
+   "gh/smartsheet/8445796",
+   "https://job-boards.greenhouse.io/smartsheet/jobs/8445796",
+   "smartsheetfreshserviceengineerbengaluru",
+   "ash/bolna/f7cc2d1d-5fae-494e-9c5f-06404f82f43b",
+   "https://jobs.ashbyhq.com/bolna/f7cc2d1d-5fae-494e-9c5f-06404f82f43b",
+   "bolnaproductengineerbackendbengaluru",
+   "gh/zscaler/5271559007",
+   "https://job-boards.greenhouse.io/zscaler/jobs/5271559007",
+   "zscalerproductionengineersredevpythonbengaluru"
+  ],
+  "count": 5
  }
 ]
