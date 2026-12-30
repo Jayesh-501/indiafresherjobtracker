@@ -128,5 +128,29 @@
   ],
   "count": 2,
   "message_id": 16
+ },
+ {
+  "day": "2026-12-30",
+  "slot": 0,
+  "at": 1798598518,
+  "status": "reserved",
+  "keys": [
+   "gh/freshprints/6303030004",
+   "https://job-boards.greenhouse.io/freshprints/jobs/6303030004",
+   "freshprintssalesrecruiterhyderabad",
+   "lever/cred/7fb37860-3138-4ea7-9a16-06ab8aabd498",
+   "https://jobs.lever.co/cred/7fb37860-3138-4ea7-9a16-06ab8aabd498",
+   "credinfluencermarketingbengaluru",
+   "sr/NielsenIQ/744000169200964",
+   "https://jobs.smartrecruiters.com/NielsenIQ/744000169200964-training-associate",
+   "nielseniqtrainingassociatepune",
+   "gh/knowbe4/9001964002",
+   "https://job-boards.greenhouse.io/knowbe4/jobs/9001964002",
+   "knowbe4coresupporttechnicianlocatedinkochiindiakochi",
+   "sr/SyngentaGroup/744000162693859",
+   "https://jobs.smartrecruiters.com/SyngentaGroup/744000162693859-packaging-associate",
+   "syngentagrouppackagingassociateindia"
+  ],
+  "count": 5
  }
 ]
