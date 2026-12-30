@@ -1,1 +1,113 @@
-[]
+[
+ {
+  "domain": "",
+  "id": "gh/razorpaysoftwareprivatelimited/4766159005",
+  "company": "Razorpay",
+  "title": "Business Analyst",
+  "city": "Bengaluru",
+  "loc": "Bengaluru",
+  "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4766159005",
+  "exp": "2+ years",
+  "group": "Analytics",
+  "mode": "",
+  "shift": "",
+  "degree": [],
+  "skills": [
+   "SQL",
+   "Tableau",
+   "Communication"
+  ],
+  "score": 95,
+  "date": "2026-12-29",
+  "queued": "2026-12-30"
+ },
+ {
+  "domain": "",
+  "id": "sr/AccorHotel/744000169356144",
+  "company": "AccorHotel",
+  "title": "Finance Executive @ ibis Navi Mumbai",
+  "city": "Navi Mumbai",
+  "loc": "Navi Mumbai, India",
+  "url": "https://jobs.smartrecruiters.com/AccorHotel/744000169356144-finance-executive-ibis-navi-mumbai",
+  "exp": "1 year",
+  "group": "Finance",
+  "mode": "",
+  "shift": "",
+  "degree": [
+   "Diploma"
+  ],
+  "skills": [
+   "Excel",
+   "Accounting",
+   "Communication"
+  ],
+  "score": 100,
+  "date": "2026-12-30",
+  "queued": "2026-12-30"
+ },
+ {
+  "domain": "",
+  "id": "sr/AccorHotel/744000169359149",
+  "company": "AccorHotel",
+  "title": "Security Associate",
+  "city": "Chennai",
+  "loc": "Chennai, India",
+  "url": "https://jobs.smartrecruiters.com/AccorHotel/744000169359149-security-associate",
+  "exp": "0–2 years",
+  "group": "Operations",
+  "mode": "",
+  "shift": "",
+  "degree": [
+   "Diploma"
+  ],
+  "skills": [],
+  "score": 95,
+  "date": "2026-12-30",
+  "queued": "2026-12-30"
+ },
+ {
+  "domain": "",
+  "id": "sr/AccorHotel/744000169359519",
+  "company": "AccorHotel",
+  "title": "F&B Executive",
+  "city": "Pune",
+  "loc": "Pune, India",
+  "url": "https://jobs.smartrecruiters.com/AccorHotel/744000169359519-f-b-executive",
+  "exp": "2-3 years",
+  "group": "Operations",
+  "mode": "",
+  "shift": "",
+  "degree": [
+   "Diploma"
+  ],
+  "skills": [
+   "Communication"
+  ],
+  "score": 100,
+  "date": "2026-12-30",
+  "queued": "2026-12-30"
+ },
+ {
+  "domain": "",
+  "id": "sr/Entain/744000169356730",
+  "company": "Entain",
+  "title": "Associate - Customer Service",
+  "city": "Hyderabad",
+  "loc": "Hyderabad, India",
+  "url": "https://jobs.smartrecruiters.com/Entain/744000169356730-associate-customer-service",
+  "exp": "1 year",
+  "group": "Operations",
+  "mode": "",
+  "shift": "",
+  "degree": [
+   "Bachelor's Degree"
+  ],
+  "skills": [
+   "React",
+   "Communication"
+  ],
+  "score": 100,
+  "date": "2026-12-30",
+  "queued": "2026-12-30"
+ }
+]
