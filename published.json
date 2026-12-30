@@ -283,7 +283,7 @@
   "day": "2026-12-30",
   "slot": 0,
   "at": 1798598657,
-  "status": "reserved",
+  "status": "published",
   "keys": [
    "sr/EgisGroup/744000165729689",
    "https://jobs.smartrecruiters.com/EgisGroup/744000165729689-bid-administrator",
@@ -301,6 +301,7 @@
    "https://jobs.smartrecruiters.com/AFRY/744000167828909-bridge-engineer",
    "afrybridgeengineernoida"
   ],
-  "count": 5
+  "count": 5,
+  "message_id": 23
  }
 ]
