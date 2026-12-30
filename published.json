@@ -483,7 +483,7 @@
   "day": "2026-12-30",
   "slot": 0,
   "at": 1798598844,
-  "status": "reserved",
+  "status": "published",
   "keys": [
    "sr/Version1/744000169073459",
    "https://jobs.smartrecruiters.com/Version1/744000169073459-oracle-cloud-scm-procurement-functional-consultant",
@@ -498,6 +498,7 @@
    "https://jobs.ashbyhq.com/airwallex/a87cd83a-68cb-4421-810b-ec872110b317",
    "airwallextechnicalsalesglobalsaleshubsmegrowthbengaluru"
   ],
-  "count": 4
+  "count": 4,
+  "message_id": 31
  }
 ]
