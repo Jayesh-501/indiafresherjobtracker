@@ -278,5 +278,29 @@
   ],
   "count": 5,
   "message_id": 22
+ },
+ {
+  "day": "2026-12-30",
+  "slot": 0,
+  "at": 1798598657,
+  "status": "reserved",
+  "keys": [
+   "sr/EgisGroup/744000165729689",
+   "https://jobs.smartrecruiters.com/EgisGroup/744000165729689-bid-administrator",
+   "egisgroupbidadministratorbengaluru",
+   "gh/coherehealth/8231456003",
+   "https://job-boards.greenhouse.io/coherehealth/jobs/8231456003",
+   "coherehealthpayrollspecialisthyderabad",
+   "sr/AveryDennison/744000169115555",
+   "https://jobs.smartrecruiters.com/AveryDennison/744000169115555-executive-financial-services",
+   "averydennisonexecutivefinancialservicesgurugram",
+   "gh/energyexemplarllc/5520006008",
+   "https://job-boards.greenhouse.io/energyexemplarllc/jobs/5520006008",
+   "energyexemplarsoftwareengineerfullstackpune",
+   "sr/AFRY/744000167828909",
+   "https://jobs.smartrecruiters.com/AFRY/744000167828909-bridge-engineer",
+   "afrybridgeengineernoida"
+  ],
+  "count": 5
  }
 ]
