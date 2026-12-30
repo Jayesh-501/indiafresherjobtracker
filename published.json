@@ -77,5 +77,20 @@
   ],
   "count": 5,
   "message_id": 8
+ },
+ {
+  "day": "2026-12-30",
+  "slot": 0,
+  "at": 1798598449,
+  "status": "reserved",
+  "keys": [
+   "sr/RedBull/744000163879055",
+   "https://jobs.smartrecruiters.com/RedBull/744000163879055-musketeer",
+   "redbullmusketeerdelhi",
+   "sr/RedBull/744000163856742",
+   "https://jobs.smartrecruiters.com/RedBull/744000163856742-musketeer",
+   "redbullmusketeersurat"
+  ],
+  "count": 2
  }
 ]
