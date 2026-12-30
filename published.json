@@ -82,7 +82,7 @@
   "day": "2026-12-30",
   "slot": 0,
   "at": 1798598449,
-  "status": "reserved",
+  "status": "published",
   "keys": [
    "sr/RedBull/744000163879055",
    "https://jobs.smartrecruiters.com/RedBull/744000163879055-musketeer",
@@ -91,6 +91,7 @@
    "https://jobs.smartrecruiters.com/RedBull/744000163856742-musketeer",
    "redbullmusketeersurat"
   ],
-  "count": 2
+  "count": 2,
+  "message_id": 14
  }
 ]
