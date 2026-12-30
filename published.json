@@ -328,5 +328,29 @@
   ],
   "count": 5,
   "message_id": 24
+ },
+ {
+  "day": "2026-12-30",
+  "slot": 0,
+  "at": 1798598704,
+  "status": "reserved",
+  "keys": [
+   "sr/Endava/744000167589710",
+   "https://jobs.smartrecruiters.com/Endava/744000167589710-junior-service-desk-analyst",
+   "endavajuniorservicedeskanalystbengaluru",
+   "sr/Entain/744000163430380",
+   "https://jobs.smartrecruiters.com/Entain/744000163430380-global-payroll-analyst",
+   "entainglobalpayrollanalysthyderabad",
+   "gh/capco/8405591",
+   "https://job-boards.greenhouse.io/capco/jobs/8405591",
+   "capcoplatformdevopsengineerindia",
+   "lever/paytmpayments/5926d510-2746-4b86-bb87-d0f8e1f4c9a0",
+   "https://jobs.lever.co/paytmpayments/5926d510-2746-4b86-bb87-d0f8e1f4c9a0",
+   "paytmpaymentsservicesonlineriskopsnoidanoida",
+   "gh/razorpaysoftwareprivatelimited/4759101005",
+   "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759101005",
+   "razorpayassociateperformancemarketingbengaluru"
+  ],
+  "count": 5
  }
 ]
