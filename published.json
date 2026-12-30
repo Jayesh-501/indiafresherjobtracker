@@ -308,7 +308,7 @@
   "day": "2026-12-30",
   "slot": 0,
   "at": 1798598680,
-  "status": "reserved",
+  "status": "published",
   "keys": [
    "gh/ethoslife/8990190002",
    "https://job-boards.greenhouse.io/ethoslife/jobs/8990190002",
@@ -326,6 +326,7 @@
    "https://jobs.lever.co/paytmpayments/aadece3c-3bfe-4ebe-a69b-db3b1cb847f3",
    "paytmpaymentsservicesonboardingbgvinternnoidanoida"
   ],
-  "count": 5
+  "count": 5,
+  "message_id": 24
  }
 ]
