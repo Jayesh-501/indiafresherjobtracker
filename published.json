@@ -153,5 +153,29 @@
   ],
   "count": 5,
   "message_id": 17
+ },
+ {
+  "day": "2026-12-30",
+  "slot": 0,
+  "at": 1798598542,
+  "status": "reserved",
+  "keys": [
+   "gh/zscaler/5266827007",
+   "https://job-boards.greenhouse.io/zscaler/jobs/5266827007",
+   "zscalerthreatresearcherbengaluru",
+   "gh/coherehealth/8223241003",
+   "https://job-boards.greenhouse.io/coherehealth/jobs/8223241003",
+   "coherehealthaccountanthyderabad",
+   "sr/NielsenIQ/744000167101535",
+   "https://jobs.smartrecruiters.com/NielsenIQ/744000167101535-junior-trainer",
+   "nielseniqjuniortrainervadodara",
+   "ash/rezolv/18ebe8f3-73e8-4427-9b87-d8e542ccbae4",
+   "https://jobs.ashbyhq.com/rezolv/18ebe8f3-73e8-4427-9b87-d8e542ccbae4",
+   "rezolvaidrivenvaptspecialistmumbai",
+   "sr/AccorHotel/744000169224309",
+   "https://jobs.smartrecruiters.com/AccorHotel/744000169224309-front-office-executive-",
+   "accorhotelfrontofficeexecutivechennai"
+  ],
+  "count": 5
  }
 ]
