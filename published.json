@@ -258,7 +258,7 @@
   "day": "2026-12-30",
   "slot": 0,
   "at": 1798598634,
-  "status": "reserved",
+  "status": "published",
   "keys": [
    "sr/Eurofins/744000166403569",
    "https://jobs.smartrecruiters.com/Eurofins/744000166403569-hr-trainee-recruitment-hr-operations",
@@ -276,6 +276,7 @@
    "https://jobs.ashbyhq.com/rezolv/7e707ac5-e7d5-4c58-813c-934107164e20",
    "rezolvaidrivendevsecopsengineermumbai"
   ],
-  "count": 5
+  "count": 5,
+  "message_id": 22
  }
 ]
