@@ -478,5 +478,26 @@
   ],
   "count": 5,
   "message_id": 30
+ },
+ {
+  "day": "2026-12-30",
+  "slot": 0,
+  "at": 1798598844,
+  "status": "reserved",
+  "keys": [
+   "sr/Version1/744000169073459",
+   "https://jobs.smartrecruiters.com/Version1/744000169073459-oracle-cloud-scm-procurement-functional-consultant",
+   "version1oraclecloudscmprocurementfunctionalconsultantbengaluru",
+   "gh/taketwo/8412063",
+   "https://job-boards.greenhouse.io/taketwo/jobs/8412063",
+   "taketwoobservabilityengineeriibengaluru",
+   "sr/WesternDigital/744000163989839",
+   "https://jobs.smartrecruiters.com/WesternDigital/744000163989839-system-development-and-support-engineer-2-analyst-2-applications-programming-",
+   "westerndigitalsystemdevelopmentandsupportengineer2analyst2applicationsprogrammingbengaluru",
+   "ash/airwallex/a87cd83a-68cb-4421-810b-ec872110b317",
+   "https://jobs.ashbyhq.com/airwallex/a87cd83a-68cb-4421-810b-ec872110b317",
+   "airwallextechnicalsalesglobalsaleshubsmegrowthbengaluru"
+  ],
+  "count": 4
  }
 ]
