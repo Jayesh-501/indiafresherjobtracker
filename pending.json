@@ -1,1 +1,47 @@
-[]
+[
+ {
+  "domain": "",
+  "id": "lever/paytm/6fc868eb-1069-4f68-adba-b02be122cf90",
+  "company": "Paytm",
+  "title": "Product Operation - Associate",
+  "city": "Noida",
+  "loc": "Noida, Uttar Pradesh",
+  "url": "https://jobs.lever.co/paytm/6fc868eb-1069-4f68-adba-b02be122cf90",
+  "exp": "Freshers · see listing",
+  "group": "Operations",
+  "mode": "",
+  "shift": "",
+  "degree": [
+   "B.Tech",
+   "BCA",
+   "MCA"
+  ],
+  "skills": [],
+  "score": 90,
+  "date": "2026-12-31",
+  "queued": "2026-12-31"
+ },
+ {
+  "domain": "",
+  "id": "sr/NielsenIQ/744000169510975",
+  "company": "NielsenIQ",
+  "title": "Junior Technology Support Engineer",
+  "city": "Pune",
+  "loc": "Pune, India",
+  "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000169510975-junior-technology-support-engineer",
+  "exp": "1–3 years",
+  "group": "IT",
+  "mode": "",
+  "shift": "",
+  "degree": [
+   "Bachelor's degree"
+  ],
+  "skills": [
+   "Excel",
+   "Communication"
+  ],
+  "score": 100,
+  "date": "2026-12-31",
+  "queued": "2026-12-31"
+ }
+]
