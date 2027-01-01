@@ -554,5 +554,23 @@
   ],
   "count": 2,
   "message_id": 38
+ },
+ {
+  "day": "2027-01-01",
+  "slot": 3,
+  "at": 1798789080,
+  "status": "reserved",
+  "keys": [
+   "sr/NielsenIQ/744000169542074",
+   "https://jobs.smartrecruiters.com/NielsenIQ/744000169542074-associate-data-scientist",
+   "nielseniqassociatedatascientistpune",
+   "portal/Deloitte/61240244",
+   "https://southasiacareers.deloitte.com/job/Kolkata-Consultant-Anaplan-Kolkata-Finance-Transformation-Business-Finance/61240244/",
+   "deloitteconsultantanaplankolkatafinancetransformationbusinessfinancekolkata",
+   "gh/knowbe4/9003637002",
+   "https://job-boards.greenhouse.io/knowbe4/jobs/9003637002",
+   "knowbe4globaltalentadminlocatedinbangaloreindiabengaluru"
+  ],
+  "count": 3
  }
 ]
