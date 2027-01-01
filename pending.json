@@ -18,5 +18,52 @@
   "score": 95,
   "date": "2026-12-31",
   "queued": "2027-01-01"
+ },
+ {
+  "domain": "",
+  "id": "portal/Deloitte/61240244",
+  "company": "Deloitte",
+  "title": "Consultant | Anaplan | Kolkata | Finance Transformation | Business Finance",
+  "city": "Kolkata",
+  "loc": "Kolkata",
+  "url": "https://southasiacareers.deloitte.com/job/Kolkata-Consultant-Anaplan-Kolkata-Finance-Transformation-Business-Finance/61240244/",
+  "exp": "0-3 years",
+  "group": "Finance",
+  "mode": "",
+  "shift": "",
+  "degree": [
+   "Any Graduate"
+  ],
+  "skills": [
+   "SAP",
+   "Communication"
+  ],
+  "score": 90,
+  "date": "",
+  "queued": "2027-01-01"
+ },
+ {
+  "domain": "",
+  "id": "sr/NielsenIQ/744000169542074",
+  "company": "NielsenIQ",
+  "title": "Associate Data Scientist",
+  "city": "Pune",
+  "loc": "Pune, India",
+  "url": "https://jobs.smartrecruiters.com/NielsenIQ/744000169542074-associate-data-scientist",
+  "exp": "0-1 year",
+  "group": "Analytics",
+  "mode": "",
+  "shift": "",
+  "degree": [
+   "Masters degree"
+  ],
+  "skills": [
+   "SQL",
+   "Python",
+   "Communication"
+  ],
+  "score": 100,
+  "date": "2027-01-01",
+  "queued": "2027-01-01"
  }
 ]
