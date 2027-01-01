@@ -1,1 +1,43 @@
-[]
+[
+ {
+  "domain": "",
+  "id": "gh/redwoodsoftware/4527799009",
+  "company": "Redwood Software",
+  "title": "Support Trainee",
+  "city": "Hyderabad",
+  "loc": "Hyderabad, Telangana, India",
+  "url": "https://job-boards.greenhouse.io/redwoodsoftware/jobs/4527799009",
+  "exp": "Trainee · see listing",
+  "group": "Operations",
+  "mode": "",
+  "shift": "",
+  "degree": [],
+  "skills": [
+   "SQL",
+   "Communication"
+  ],
+  "score": 90,
+  "date": "2027-01-01",
+  "queued": "2027-01-01"
+ },
+ {
+  "domain": "",
+  "id": "sr/AccorHotel/744000169630659",
+  "company": "AccorHotel",
+  "title": "General Maintenance Technician (Kitchen Technician)",
+  "city": "Gandhinagar",
+  "loc": "Gandhinagar, India",
+  "url": "https://jobs.smartrecruiters.com/AccorHotel/744000169630659-general-maintenance-technician-kitchen-technician-",
+  "exp": "1–3 years",
+  "group": "Graduate",
+  "mode": "",
+  "shift": "",
+  "degree": [
+   "Diploma"
+  ],
+  "skills": [],
+  "score": 95,
+  "date": "2027-01-01",
+  "queued": "2027-01-01"
+ }
+]
