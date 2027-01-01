@@ -559,7 +559,7 @@
   "day": "2027-01-01",
   "slot": 3,
   "at": 1798789080,
-  "status": "reserved",
+  "status": "published",
   "keys": [
    "sr/NielsenIQ/744000169542074",
    "https://jobs.smartrecruiters.com/NielsenIQ/744000169542074-associate-data-scientist",
@@ -571,6 +571,7 @@
    "https://job-boards.greenhouse.io/knowbe4/jobs/9003637002",
    "knowbe4globaltalentadminlocatedinbangaloreindiabengaluru"
   ],
-  "count": 3
+  "count": 3,
+  "message_id": 40
  }
 ]
