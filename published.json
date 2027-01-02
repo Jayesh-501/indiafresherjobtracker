@@ -589,5 +589,20 @@
   ],
   "count": 2,
   "message_id": 41
+ },
+ {
+  "day": "2027-01-02",
+  "slot": 4,
+  "at": 1798882620,
+  "status": "reserved",
+  "keys": [
+   "sr/AccorHotel/744000169662849",
+   "https://jobs.smartrecruiters.com/AccorHotel/744000169662849-reservation-executive-",
+   "accorhotelreservationexecutivemumbai",
+   "sr/AccorHotel/744000169662749",
+   "https://jobs.smartrecruiters.com/AccorHotel/744000169662749-front-office-executive",
+   "accorhotelfrontofficeexecutivehyderabad"
+  ],
+  "count": 2
  }
 ]
