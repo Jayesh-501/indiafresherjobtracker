@@ -26,7 +26,7 @@ PORTALS = {}
 with (Path('companies_v3.csv') if Path('companies_v3.csv').exists() else Path('companies.csv')).open(encoding='utf-8-sig',newline='') as registry:
     for record in csv.DictReader(registry):
         kind, slug, company = record['Type'], record['Board'], record['Company']
-        if kind not in ('gh','lever','ash','sr','rc','portal') or not re.fullmatch(r'[A-Za-z0-9_-]+',slug):
+        if kind not in ('gh','lever','ash','sr','rc','pe','portal') or not re.fullmatch(r'[A-Za-z0-9_-]+',slug):
             raise ValueError('Invalid board identifier')
         if kind=='portal':
             PORTALS[company] = record['Listings URL']
@@ -47,10 +47,10 @@ EDU = r'\b(?:B\.?\s?(?:CA|Tech|Sc|Pharm|Com|BA)|M\.?\s?(?:CA|Tech|Sc|Pharm|Com|B
 YEARS = re.compile(r'\b(\d{1,2})(?:\s*(?:-|–|to)\s*(\d{1,2}))?\s*\+?\s*(?:years?|yrs?)\b',re.I)
 SKILLS = ['Excel','SQL','Power BI','Python','Tableau','Java','JavaScript','React','AWS','SAP','KYC','AML','ICD-10','CPT','Medical terminology','Accounting','Communication']
 GROUPS = [
-    ('MedicalCoding',r'medical cod|medical bill|clinical|pharmacovigilance|medical scribe|healthcare|claims analyst|revenue cycle|AR caller'),
+    ('MedicalCoding',r'medical cod|medical bill|inpatient cod|outpatient cod|ICD-10|HCC cod|CPC cod|denial management|revenue cycle|clinical|pharmacovigilance|medical scribe|healthcare|claims analyst|revenue cycle|AR caller'),
     ('Voice',r'voice process|telecall|call cent|phone support'),
     ('Analytics',r'analyst|data |business intelligence|reporting|MIS executive'),
-    ('Finance',r'credit|financ|payment|accounting|audit|banking|tax |fraud|risk'),
+    ('Finance',r'credit|financ|payment|accounting|audit|banking|mortgage|loan|underwriting|kyc|aml analyst|tax |fraud|risk'),
     ('HR',r'recruit|human resources|talent acquisition|\bHR\b'),
     ('IT',r'engineer|software|developer|technical|programmer|testing|cloud|QA\b'),
     ('Operations',r'operations|support|associate|executive|process|quality|customer|administrat|verification')
@@ -72,7 +72,7 @@ def trusted(url):
     except ValueError:
         return False
 
-ALLOWED += ('recruitee.com','jobs.smartrecruiters.com', 'careers.smartrecruiters.com', 'canonical.com',
+ALLOWED += ('jobs.personio.com','recruitee.com','jobs.smartrecruiters.com', 'careers.smartrecruiters.com', 'canonical.com',
             'gitlab.com','grafana.com','mongodb.com','remote.com','elastic.co','coinbase.com',
             'datadoghq.com','airbnb.com','careers.infosys.com') + tuple(urlsplit(u).hostname for u in PORTALS.values())
 CITIES += r'|Mangalore|Mangaluru|Mysore|Thiruvananthapuram|Cochin|Bhubaneshwar|Gandhinagar|Nashik|Raipur|Surat|Lucknow|Patna|Bhopal|Faridabad|Ghaziabad|Kozhikode|Vijayawada|Guwahati|Karnataka|Maharashtra|Telangana|Tamil Nadu|Kerala|Uttar Pradesh|West Bengal|Haryana|Andhra Pradesh|Gujarat|Rajasthan|Madhya Pradesh|Odisha'
@@ -130,6 +130,30 @@ def smart_pages(api):
         PAGES[api] = offset//50+1
         if len(jobs)==before or len(data)<50 or len(jobs)>=int(page.get('totalFound') or 100000): break
     return list(jobs.values())
+
+def personio_rows(slug,label):
+    from xml.etree import ElementTree
+    base = 'https://'+slug+'.jobs.personio.com'
+    data = public_get(base+'/xml?language=en').content
+    if len(data)>12000000 or b'<!DOCTYPE' in data.upper(): raise ValueError('unexpected feed')
+    try:
+        positions = ElementTree.fromstring(data).findall('position')
+    except ElementTree.ParseError as e:
+        raise ValueError('invalid feed') from e
+    rows = []
+    usable = False
+    for p in positions:
+        ident = p.findtext('id','')
+        title = plain(p.findtext('name',''))
+        desc = plain(' '.join(v.text or '' for v in p.findall('.//jobDescription/value')))
+        if not ident.isdigit() or not title or not desc: continue
+        usable = True
+        for office in [p.findtext('office','')]+[o.text for o in p.findall('.//additionalOffices/office')]:
+            loc = region(office,title,desc)
+            if loc:
+                rows.append(('pe/'+slug+'/'+ident,label,title,loc,base+'/job/'+ident+'?language=en',desc,p.findtext('createdAt')))
+                break
+    return 'pe/'+slug, rows, len(positions), '' if usable else 'no supported role pages'
 
 def recruitee_rows(slug,label):
     host = slug+'.recruitee.com'
@@ -216,7 +240,13 @@ def smart_rows(slug):
     jobs = smart_pages(api)
     rows = []
     checked = 0
+    jobs = [j for j in jobs if not has(SENIOR,plain(j.get('name')))]
     jobs.sort(key=lambda j:rank_title(plain(j.get('name'))))
+    # Keep high-priority jobs and rotate remaining detail requests through later pages.
+    if len(jobs)>24:
+        tail = jobs[12:]
+        start = (int(NOW.timestamp())//3600*12)%len(tail)
+        jobs = jobs[:12]+tail[start:]+tail[:start]
     for j in jobs:
         place = j.get('location') or {}
         title = plain(j['name'])
@@ -247,6 +277,7 @@ def read_board(item):
     key = kind + '/' + slug
     rows = []
     try:
+        if kind=='pe': return personio_rows(slug,label.replace('_',' '))
         if kind=='rc': return recruitee_rows(slug,label.replace('_',' '))
         if kind in ('sr','portal'):
             rows,count = smart_rows(slug) if kind=='sr' else portal_rows(label)
@@ -686,6 +717,8 @@ def selftest():
         get.return_value.json.side_effect=None
         get.return_value.json.return_value={'offers':[dict(id=1,city='Pune',title='Trainee',careers_url='https://demo.recruitee.com/o/job',description='Excel')]}
         assert len(recruitee_rows('demo','Demo')[1])==1
+        get.return_value.content = b'<workzag-jobs><position><id>42</id><office>India</office><name>Trainee</name><jobDescriptions><jobDescription><value>Excel</value></jobDescription></jobDescriptions></position></workzag-jobs>'
+        assert personio_rows('demo','Demo')[1][0][4].endswith('/job/42?language=en')
     from unittest.mock import MagicMock
     with patch('requests.get') as get:
         redir, page = MagicMock(), MagicMock()
