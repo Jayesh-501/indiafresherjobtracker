@@ -327,7 +327,7 @@ def classify(row):
         return 'missing details or unsupported URL'
     if has(r'\b(?:4|5|6|7|8|9|10)\+?\s*(?:yrs?|years?)\b', title) or has(SENIOR,title) or has(r'\bunpaid\b|registration fee required|pay a deposit|must (?:be based|reside) in (?:the )?(?:US|UK|United States)\b',desc):
         return 'seniority or exclusions'
-    if has(r'\bintern(?:ship)?\b',title) and not has(r'\b(paid internship|stipend|internship is paid|paid intern|paid position|monthly remuneration|internship compensation)\b',desc):
+    if has(r'\bintern(?:ship)?\b',title) and (has(r'\b(?:no stipend|without (?:any )?(?:stipend|pay)|non[- ]paid|unpaid)\b',title+' '+desc) or not has(r'\b(paid internship|stipend|internship is paid|paid intern|paid position|monthly remuneration|internship compensation|compensated internship|paid summer internship)\b',title+' '+desc)):
         return 'internship pay unclear'
     spans = [m for m in YEARS.finditer(desc) if has(r'experience|minimum|at least|working|hands.on|background|\bin (?:a |an |[a-z]+ing\b)',desc[max(0,m.start()-38):m.end()+45])]
     if any(int(m[1])>3 or int(m[2] or 0)>3 for m in spans):
@@ -627,6 +627,7 @@ def collect(mode):
     valid = [j for j,v in zip(sample,ThreadPoolExecutor(4).map(valid_link,sample)) if v]
     rejected['link not confirmed']=len(sample)-len(valid)
     for j in valid:
+        j.pop('link_error',None)
         j['queued'] = waiting.get(j['id'],DAY)
     hour = NOW.hour
     slot = (hour-8)*60+NOW.minute
@@ -638,7 +639,7 @@ def collect(mode):
         early = bool(has(ENTRY,j['title']) or has('freshers?|no (prior )?experience',j['exp']) or (years and minimum==0))
         return (not early,minimum,not bool(has(FOCUS,j['title'])),j['group']!=preferred,-j['score'])
     valid.sort(key=ranking)
-    valid.sort(key=lambda j:j['queued'])
+    valid.sort(key=lambda j:((NOW.date()-dt.date.fromisoformat(j['queued'])).days<2,ranking(j)[0],j['queued']))
     batches = plan_batches(valid,today,dt.datetime.now(IST))
     preview = plan_batches(valid,[],NOW.replace(hour=8,minute=15))
     batch = batches[0] if batches else (preview[0] if preview else [])
@@ -651,7 +652,9 @@ def collect(mode):
         f'{sum(1 for j in valid if j["city"]=="Worldwide")} worldwide remote · {sum(1 for j in valid if j["mode"]=="Remote" and j["city"]!="Worldwide")} remote with Indian location',
         'Multi-page sources · '+str(sum(n>1 for n in PAGES.values()))+' · total pages on paginated sources '+str(sum(PAGES.values())),
         'Link exclusions · '+str(dict(collections.Counter(j['link_error'] for j in sample if j.get('link_error')))),
+        'Entry priority matches · '+str(sum(not ranking(j)[0] for j in valid))+' · paid internships '+str(sum(bool(has(r'\bintern(?:ship)?\b',j['title'])) for j in valid)),
         'Verified by category · '+str(dict(collections.Counter(j['group'] for j in valid))),
+        'Sources returning India or worldwide candidates · '+str(sum(bool(rows) for _,rows,_,_ in results)),
         'Skipped · '+str(dict(rejected)), 'Unavailable · '+', '.join(failed), 'India or worldwide by board · '+', '.join(counts), 'Unconfirmed links · '+', '.join(j['id']+' '+j.get('link_error','') for j in sample if j not in valid)]
     summary.append('Active sources · '+', '.join(x.split('=')[0] for x in counts))
     for j in valid:
@@ -671,8 +674,9 @@ def collect(mode):
         raise SystemExit('All sources empty or unavailable')
     if batch:
         print('Preview',message(batch))
+    retry = [j for j in prior if any(x['id']==j['id'] and x.get('link_error') in ('ReadTimeout','ConnectTimeout','ConnectionError','HTTP 429','HTTP 502','HTTP 503','HTTP 504') for x in sample)]
     if mode=='live':
-        save_pending(valid)
+        save_pending(valid+retry)
     if mode=='live' and batches:
         check()
         for index,batch in enumerate(batches):
@@ -686,8 +690,8 @@ def collect(mode):
             if 'GITHUB_STEP_SUMMARY' in os.environ:
                 with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
                     f.write(f'\n\n[Published {len(batch)} jobs]({post})\n')
-        delivered = {key for r in state for key in r['keys']}
-        save_pending([j for j in valid if not set(keys(j)) & delivered])
+        delivered,_ = history(state)
+        save_pending([j for j in valid+retry if not set(keys(j)) & delivered])
     else:
         print('No publication · preview, quiet hours or no new matches')
 
@@ -777,6 +781,8 @@ def selftest():
     assert isinstance(sample('Mid Level Developer'),str)
     assert isinstance(sample(desc='5 years of experience'),str)
     assert isinstance(sample('Intern',desc='Unpaid internship'),str)
+    assert isinstance(sample('Intern',desc='No stipend. Excel and BCA.'),str)
+    assert isinstance(sample('Paid Internship',desc='BCA and Excel'),dict)
     assert isinstance(sample('Internal Systems',desc='Excel'),str)
     assert not trusted('https://jobs.lever.co.bad.example/demo/1')
     assert not trusted('http://localhost/1')
