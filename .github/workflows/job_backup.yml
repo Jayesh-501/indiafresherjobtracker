@@ -1,0 +1,62 @@
+name: Job tracker backup
+on:
+  schedule:
+    - cron: '37 2,4,6,8,10,12,14 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['jobs_v3.py','companies_v3.csv','.github/workflows/job_backup.yml']
+concurrency:
+  group: fresher-channel
+  cancel-in-progress: false
+permissions:
+  contents: write
+  actions: read
+jobs:
+  fallback:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - name: Check last successful primary schedule
+        id: decide
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=preview
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            mode=skip
+            now=$(TZ=Asia/Kolkata date +%H%M)
+            if grep -q 'jobs_v3.py' .github/workflows/job_tracker.yml && (( 10#$now >= 800 && 10#$now < 2130 )); then
+              recent=$(gh run list --workflow job_tracker.yml --branch main --event schedule --status success --limit 1 --json startedAt --jq '.[0].startedAt // empty' || true)
+              cutoff=$(date -u -d '75 minutes ago' +%s)
+              opening=$(TZ=Asia/Kolkata date -d 'today 08:00' +%s)
+              last=0
+              if [ -n "$recent" ]; then last=$(date -d "$recent" +%s); fi
+              if (( last < cutoff || last < opening )); then mode=live; fi
+            fi
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "Backup decision $mode" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-python@v6
+        if: steps.decide.outputs.mode != 'skip'
+        with:
+          python-version: '3.11'
+      - name: Check tracker
+        if: steps.decide.outputs.mode != 'skip'
+        run: |
+          python -m pip install -q -r requirements.txt
+          python jobs_v3.py test
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Preview only
+        if: steps.decide.outputs.mode == 'preview'
+        run: python jobs_v3.py preview
+      - name: Recover a missed daytime run
+        if: github.event_name == 'schedule' && steps.decide.outputs.mode == 'live'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python jobs_v3.py live
