@@ -1,0 +1,91 @@
+name: Employer source audit
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - name: Check public employer feeds without Telegram access
+        run: |
+          python - <<'PY'
+          import csv, json, re, random, time, os, html, collections, requests, concurrent.futures
+          from urllib.parse import urlsplit
+          from jobs_v2 import CITIES
+          # CC0 discovery data only. Query only provider hosts and accept safe board tokens.
+          root='https://raw.githubusercontent.com/moonie0201/ats-directory/main/'
+          d=requests.get(root+'companies.jsonl',timeout=35)
+          d.raise_for_status()
+          existing={r['Board'].casefold() for r in csv.DictReader(open('companies.csv'))}
+          providers={'greenhouse':('gh','https://boards-api.greenhouse.io/v1/boards/{}/jobs','https://job-boards.greenhouse.io/{}'),
+                     'lever':('lever','https://api.lever.co/v0/postings/{}?mode=json','https://jobs.lever.co/{}'),
+                     'ashby':('ash','https://api.ashbyhq.com/posting-api/job-board/{}','https://jobs.ashbyhq.com/{}'),
+                     'recruitee':('rc','https://{}.recruitee.com/api/offers/','https://{}.recruitee.com')}
+          groups=collections.defaultdict(list)
+          for line in d.content.splitlines():
+              x=json.loads(line)
+              if x['provider'] in providers and x.get('status')=='ok' and not x.get('region') and re.fullmatch('[a-zA-Z0-9_-]{2,65}',x['slug']) and x['slug'].lower() not in existing:
+                  groups[x['provider']].append(x)
+          print('Candidate counts', {k:len(v) for k,v in groups.items()},flush=True)
+          priority=re.compile('india|health|medical|coding|claims|billing|clinical|care|bank|financ|money|pay|insurance|lending|mortgage|invest|capital|consult|operations|outsourc|services|support|global|analytics|pharma|techno|remote|data|bpo|rcm|labs|software|systems|solutions|digital',re.I)
+          geo=re.compile(r'\b('+CITIES+r'|worldwide|anywhere in the world|global remote|remote global)\b',re.I)
+          def check(provider):
+              kind,api,site=providers[provider]
+              items=groups[provider]
+              random.Random(42).shuffle(items)
+              items.sort(key=lambda x:not priority.search(str(x)))
+              session=requests.Session()
+              records=[]
+              for i,x in enumerate(items[:560]):
+                  slug=x['slug']
+                  if re.search(r'demo|sandbox|testing|example|testboard',slug,re.I): continue
+                  if i%100==0: print(provider,i,len(records),flush=True)
+                  time.sleep(.27)
+                  try:
+                      r=session.get(api.format(slug),timeout=(3,8),allow_redirects=False)
+                      if r.status_code==429: break
+                      if r.status_code!=200: continue
+                      b=r.json()
+                      jobs=b if kind=='lever' else b.get('offers' if kind=='rc' else 'jobs',[])
+                      if not jobs: continue
+                      matches=0
+                      good=0
+                      for j in jobs:
+                          if j.get('isListed') is False: continue
+                          url=j.get('absolute_url') or j.get('hostedUrl') or j.get('jobUrl') or j.get('careers_url') or ''
+                          u=urlsplit(url)
+                          if u.scheme!='https' or not u.path.strip('/') or not (j.get('title') or j.get('text')): continue
+                          if not any(u.hostname==h or u.hostname.endswith('.'+h) for h in ['greenhouse.io','lever.co','ashbyhq.com','recruitee.com']): continue
+                          good+=1
+                          loc=str(j.get('location') or j.get('categories',{}).get('location') or '')+' '+str(j.get('locations') or j.get('secondaryLocations') or j.get('country') or '')
+                          if geo.search(loc): matches+=1
+                      if good==0: continue
+                      name=x.get('name') or ''
+                      if not name and kind=='rc': name=jobs[0].get('company_name') or slug
+                      if not name and (matches or good>=10):
+                          page=session.get(site.format(slug),timeout=(3,7),allow_redirects=False)
+                          title=re.search(r'<title[^>]*>(.*?)</title>',page.text,re.S|re.I)
+                          if title: name=html.unescape(title[1]).strip()
+                      name=re.sub(r'^(Jobs at |Careers at )| (Jobs|Careers)$','',name,flags=re.I).strip()
+                      if not name or name.lower() in ['jobs','ashby','lever','job board','careers'] or len(name)>65: continue
+                      name=re.sub(r'[^a-zA-Z0-9 .&()+-]','',name).strip()
+                      if not name or not name[0].isalnum(): continue
+                      records.append([kind,slug,name,good,matches])
+                  except (ValueError,KeyError,AttributeError,TypeError,requests.RequestException): continue
+              print(provider,'checked',i+1 if items else 0,'available',len(records),flush=True)
+              return records
+          with concurrent.futures.ThreadPoolExecutor(4) as pool:
+              found=sum(pool.map(check,providers),[])
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              print('## Nonempty boards',len(found),'with India or global locations',sum(bool(x[4]) for x in found),file=f)
+              print(file=f)
+              for row in sorted(found,key=lambda a:(-a[4],-a[3])): print('    '+json.dumps(row),file=f)
+          PY
